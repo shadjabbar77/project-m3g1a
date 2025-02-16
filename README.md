@@ -1,10 +1,9 @@
-# My Personal Project
+# My Lululemon Jackets Application 
 
-## A subtitle
+## Application functionality
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+This application will let the user log their *Lululemon jackets* in their closet. They can add, view and remove their *Lululemon jackets* in their closet. They can also mark the jackets as *available* to wear (clean). The user is someone who **loves** the *Lululemon jackets* and ***loves*** wearing them and collecting them.  
 
-An example of text with **bold** and *italic* fonts.  
+## Project of interest rationale 
+
+This project is of interest to me because ***I love those jackets so much*** and I think the designers are *very* talented and have done a *beautiful* job at creating the *perfect top* to *ever exist* in the history of tops. I am particular about the fabric and length types. I prefer the *Nulu fabric and hip length style*. I would ***love*** to have this app **ASAP** and log the jackets and would definitely use it ***well beyond*** my completion of this course. 
