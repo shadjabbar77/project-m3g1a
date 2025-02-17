@@ -1,6 +1,6 @@
 package model;
 
-// Represents a Lululemon Jacket with a color, fabric, length, and an availability status
+// Represents a Lululemon Jacket with a color, fabric, length, and an availability (to wear) status
 public class LululemonJacket {
     private String color;
     private String fabric;
