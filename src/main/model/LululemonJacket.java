@@ -1,16 +1,16 @@
 package model;
 
-// Represents a Lululemon Jacket with a color, fabric, length, which has an availible to wear (*clean*) status
+// Represents a Lululemon Jacket with a color, fabric, length, and an availability status
 public class LululemonJacket {
     private String color;
     private String fabric;
     private String length;
-    private boolean availableToWear;
+    private boolean availability;
 
     /*
-     * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length with an availible to wear (*clean*) status
+     * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length with an availability status
      */
-    public LululemonJacket(String color, String fabric, String length, boolean availableToWear) {
+    public LululemonJacket(String color, String fabric, String length) {
         // stub
     }
 
@@ -29,10 +29,6 @@ public class LululemonJacket {
         // stub
     }
 
-    public void setAvailableToWear(boolean availableToWear) {
-        // stub
-    }
-
    
     public String getColor() {
         return " "; // stub
@@ -48,10 +44,10 @@ public class LululemonJacket {
         return " "; // stub
     }
 
-    public boolean getAvailableToWear() {
+    public boolean getAvailability() {
         return false; // stub
     }
-
+ 
     /*
      * MODIFIES: this
      * EFFECTS: marks the Lululemon Jacket as availible to wear (*clean*)
