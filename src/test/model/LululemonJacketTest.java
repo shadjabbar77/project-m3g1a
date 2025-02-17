@@ -24,7 +24,7 @@ public class LululemonJacketTest {
     }
 
     @Test
-    void setters() {
+    void testSetters() {
         testLululemonJacket.setColor("Hot Red"); 
         assertEquals("Hot Red", testLululemonJacket.getColor());
         testLululemonJacket.setFabric("Luon"); 
@@ -43,12 +43,18 @@ public class LululemonJacketTest {
 
     @Test
     void testmarkAsAvailableToWear() {
+        testLululemonJacket.markAsUnavailableToWear();
+        assertFalse(testLululemonJacket.getAvailabilityStatus());
+
         testLululemonJacket.markAsAvailableToWear();
         assertTrue(testLululemonJacket.getAvailabilityStatus());
     }
 
     @Test
     void testmarkAsUnavailableToWear() {
+        testLululemonJacket.markAsAvailableToWear();
+        assertTrue(testLululemonJacket.getAvailabilityStatus());
+
         testLululemonJacket.markAsUnavailableToWear();
         assertFalse(testLululemonJacket.getAvailabilityStatus());
     }
