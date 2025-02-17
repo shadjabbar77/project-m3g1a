@@ -5,10 +5,10 @@ public class LululemonJacket {
     private String color;
     private String fabric;
     private String length;
-    private boolean availability;
+    private boolean availabilityStatus;
 
     /*
-     * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length with an availability status
+     * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length with an available to wear (*clean*) status
      */
     public LululemonJacket(String color, String fabric, String length) {
         // stub
@@ -44,7 +44,7 @@ public class LululemonJacket {
         return " "; // stub
     }
 
-    public boolean getAvailability() {
+    public boolean getAvailabilityStatus() {
         return false; // stub
     }
  
