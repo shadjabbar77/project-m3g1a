@@ -2,7 +2,7 @@
 
 ## Application functionality
 
-This application will let the user log their *Lululemon jackets* in their closet. They can add, view and remove their *Lululemon jackets* in their closet. They can also mark the jackets as *available* to wear (clean) and as unavailible to wear (*laundry*). The user is someone who **loves** the *Lululemon jackets* and ***loves*** wearing them and collecting them.  
+This application will let the user log their *Lululemon jackets* in their closet. They can add, view and remove their *Lululemon jackets* in their closet. They can also mark the jackets as *available* to wear (*clean*) and as *unavailible* to wear (*laundry*). The user is someone who **loves** the *Lululemon jackets* and ***loves*** wearing them and collecting them.  
    
 ## Project of interest rationale 
 
@@ -13,5 +13,5 @@ This project is of interest to me because ***I love those jackets so much*** and
 For my Lululemon Jackets application, the user stories include:
 - As a user, I want to be able to add a *Lululemon jacket* to my closet
 - As a user, I want to be able to view the list of *Lululemon jackets* in my closet
-- As a user, I want to be able to mark a *Lululemon jacket* as *available* to wear (*clean*)
+- As a user, I want to be able to mark a *Lululemon jacket* as *available* to wear (*clean*) and as *unavailable* to wear (*laundry*)
 - As a user, I want to be able to remove a *Lululemon jacket* from my closet
