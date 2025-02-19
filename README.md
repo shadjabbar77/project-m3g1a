@@ -1,4 +1,4 @@
-# My Lululemon Jackets Application 
+# My Lululemon Jackets Closet Application 
 
 ## Application functionality
 
@@ -10,7 +10,7 @@ This project is of interest to me because ***I love those jackets so much*** and
 
 ## User Stories
 
-For my Lululemon Jackets application, the user stories include:
+For My Lululemon Jackets Closet application, the user stories include:
 - As a user, I want to be able to add multiple *Lululemon jackets* to my closet
 - As a user, I want to be able to (view the) list (of) *Lululemon jackets* in my closet
 - As a user, I want to be able to mark a *Lululemon jacket* as *available* to wear (*clean*) and as *unavailable* to wear (*laundry*)
