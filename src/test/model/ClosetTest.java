@@ -53,7 +53,8 @@ public class ClosetTest {
 
     @Test
     void testViewLululemonJacketsEmpty() {
-        assertThrows(EmptyClosetException.class, () ->  testCloset.viewLululemonJackets()); 
+        EmptyClosetException exception = assertThrows(EmptyClosetException.class, () ->  testCloset.viewLululemonJackets());
+        assertEquals("The closet is empty!", exception.getMessage());
     }
 
     @Test
