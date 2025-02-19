@@ -32,6 +32,7 @@ public class Closet {
      /*
      * MODIFIES: this.lululemonJackets (ArrayList<LululemonJacket>)
      * EFFECTS: removes the provided Lululemon Jacket from the closet if it exists
+     *          in the case of duplicates, removes one occurance
      */
     public void removeLululemonJacket(LululemonJacket lululemonJacket) {
         // stub
