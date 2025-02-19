@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.exceptions.EmptyClosetException;
+import exceptions.EmptyClosetException;
 
 // Unit tests for the closet class
 public class ClosetTest {
@@ -23,10 +23,7 @@ public class ClosetTest {
 
     @Test
     void testConstructor() {
-        ArrayList<LululemonJacket> lululemonJackets = testCloset.viewLululemonJackets();
-
-        assertNotNull(lululemonJackets);
-        assertTrue(lululemonJackets.isEmpty());
+       assertEquals(0, testCloset.getClosetSize());
     }  
 
     @Test
@@ -56,25 +53,24 @@ public class ClosetTest {
 
     @Test
     void testViewLululemonJacketsEmpty() {
-        assertThrows(EmptyClosetException.class, () -> {
-            testCloset.viewLululemonJackets();
-        }); 
+        assertThrows(EmptyClosetException.class, () ->  testCloset.viewLululemonJackets()); 
     }
 
     @Test
     void testRemoveLululemonJacket() {
         testCloset.addLululemonJacket(testLululemonJacket);
         testCloset.addLululemonJacket(testLululemonJacket);
+        testCloset.addLululemonJacket(testLululemonJacket);
 
+        assertEquals(3, testCloset.getClosetSize());
+
+        testCloset.removeLululemonJacket(testLululemonJacket);
         assertEquals(2, testCloset.getClosetSize());
+        assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket)); 
 
         testCloset.removeLululemonJacket(testLululemonJacket);
         assertEquals(1, testCloset.getClosetSize());
         assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket)); 
-
-        testCloset.removeLululemonJacket(testLululemonJacket);
-        assertEquals(0, testCloset.getClosetSize());
-        assertFalse(testCloset.viewLululemonJackets().contains(testLululemonJacket)); 
         
     }
 
