@@ -2,6 +2,7 @@ package model;
 
 
 import static org.junit.jupiter.api.Assertions.*;
+import exceptions.WashJacketException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -42,22 +43,35 @@ public class LululemonJacketTest {
     }
 
     @Test
-    void testmarkAsAvailableToWear() {
-        testLululemonJacket.markAsUnavailableToWear();
-        assertFalse(testLululemonJacket.getAvailabilityStatus());
+    void testMarkAsAvailableToWear() {
+        WashJacketException exception = assertThrows(WashJacketException.class, () -> testLululemonJacket.markAsUnavailableToWear());
+        assertEquals("Jacket is unavailable to wear! Wash Jacket :(", exception.getMessage());
+       // assertFalse(testLululemonJacket.getAvailabilityStatus());
 
         testLululemonJacket.markAsAvailableToWear();
         assertTrue(testLululemonJacket.getAvailabilityStatus());
+
     }
 
     @Test
-    void testmarkAsUnavailableToWear() {
+    void testMarkAsUnavailableToWearIfWasAvailable() {
         testLululemonJacket.markAsAvailableToWear();
         assertTrue(testLululemonJacket.getAvailabilityStatus());
 
+        WashJacketException exception = assertThrows(WashJacketException.class, () -> testLululemonJacket.markAsUnavailableToWear());
+        assertEquals("Jacket is unavailable to wear! Wash Jacket :(", exception.getMessage());
+
+    }
+
+    @Test
+    void testMarkAsUnavailableToWearIfWasNotAvailable() {
+        testLululemonJacket.setAvailabilityStatus(false);
+        assertFalse(testLululemonJacket.getAvailabilityStatus());
+
         testLululemonJacket.markAsUnavailableToWear();
         assertFalse(testLululemonJacket.getAvailabilityStatus());
-    }
+}
+
 }
 
 
