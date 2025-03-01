@@ -4,7 +4,8 @@ package ui;
 // initializes a MyLululemonJacketClosetConsoleApp object and starts the console-based user interface
 public class Main {
     public static void main(String[] args) {
-        // stub
+        System.out.println("Welcome to my project!");
+        new MyLululemonJacketClosetConsoleApp();
     }
 
 }
