@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import exceptions.EmptyClosetException;
+import exceptions.EmptyException;
 
 // Unit tests for the my lululemon jacket closet class
 public class MyLululemonJacketClosetTest {
@@ -53,7 +53,7 @@ public class MyLululemonJacketClosetTest {
 
     @Test
     void testViewLululemonJacketsEmpty() {
-        EmptyClosetException exception = assertThrows(EmptyClosetException.class, () ->  testCloset.viewLululemonJackets());
+        EmptyException exception = assertThrows(EmptyException.class, () ->  testCloset.viewLululemonJackets());
         assertEquals("The closet is empty!", exception.getMessage());
     }
 

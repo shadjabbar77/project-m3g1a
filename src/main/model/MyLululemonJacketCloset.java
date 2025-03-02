@@ -1,7 +1,7 @@
 package model;
 
 import java.util.ArrayList; 
-import exceptions.EmptyClosetException;
+import exceptions.EmptyException;
 
 // Represents a closet which holds lululemon jackets
 public class MyLululemonJacketCloset {
@@ -28,7 +28,7 @@ public class MyLululemonJacketCloset {
      */
     public ArrayList<LululemonJacket> viewLululemonJackets() {
         if (lululemonJackets.isEmpty()) {
-            throw new EmptyClosetException("The closet is empty!");
+            throw new EmptyException("The closet is empty!");
         }
         return lululemonJackets;
     }
