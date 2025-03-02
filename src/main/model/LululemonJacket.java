@@ -75,7 +75,7 @@ public class LululemonJacket {
         boolean wasAvailable = this.availabilityStatus;
         this.availabilityStatus = false; 
         if (wasAvailable) {
-            throw new WashException("Wash Jacket :(");
+            throw new WashException("Wash Jacket :(!");
         }
     }
 }
