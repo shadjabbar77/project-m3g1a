@@ -73,12 +73,19 @@ public class MyLululemonJacketClosetConsoleApp {
      * REQUIRES: user input for color, fabric, length of the Lululemon Jacket
      * MODIFIES: myLululemonJacketCloset
      * EFFECTS: creates a new Lululemon Jacket with the given inputs 
-     *          adds the jacket to myLululemonJacketCloset
+     *          at minimum the jacket color user input is required for addition of jacket
+     *          if jacket color is not entered, prints error message
+     *          otherwise, adds the jacket to myLululemonJacketCloset 
      *          prints confirmation message after the addition 
      */
     private void addLululemonJacket() {
         System.out.println("Enter the Lululemon Jacket's Color");
         String color = scanner.nextLine();
+
+        if (color.isEmpty()) {
+            System.out.println("You must input the Color to add jacket to closet! Please try again.");
+            return;
+        }
 
         System.out.println("Enter the Lululemon Jacket's Fabric");
         String fabric = scanner.nextLine();
