@@ -14,6 +14,7 @@ public class MyLululemonJacketClosetConsoleApp {
     private MyLululemonJacketCloset myLululemonJacketCloset;
     private Scanner scanner;
     private int jacketNumber;
+    private LululemonJacket lululemonJacket;
 
     /*
      * EFFECTS: constructs an instance of the MyLululemonJacketClosetApp (console ui application) with an empty closet
@@ -72,7 +73,7 @@ public class MyLululemonJacketClosetConsoleApp {
     }
 
     /*
-     * REQUIRES: user input for color(must not be empty), fabric, length of the Lululemon Jacket
+     * REQUIRES: user input for color(must not be empty) of the Lululemon Jacket
      * MODIFIES: myLululemonJacketCloset
      * EFFECTS: if at minimum the jacket color is entered by user input 
      *          creates a new Lululemon Jacket with the given inputs 
@@ -131,88 +132,71 @@ public class MyLululemonJacketClosetConsoleApp {
         /*
          * REQUIRES: myLululemonJacketCloset is not empty
          *           valid Lululemon Jacket number from user input 
-         * MODIFIES: chosen Lululemon Jacket in myLululemonJacketCloset
          * EFFECTS: if valid Lululemon Jacket number is entered by user, 
+         *          returns the selected jacket 
+         *          otherwise, returns null if input is invalid
+         */
+    private LululemonJacket getSelectedJacket(String promptMessage) {
+        viewLululemonJackets();
+        if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
+            return null;
+        }
+        System.out.println(promptMessage);
+        try {
+            this.jacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
+            if (jacketNumber >= 0 && jacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
+                return myLululemonJacketCloset.viewLululemonJackets().get(jacketNumber);
+            } else {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Not a valid entry. Please enter a valid Jacket number.");
+            return null;
+        }
+    }
+
+        /*
+         * MODIFIES: chosen Lululemon Jacket in myLululemonJacketCloset
+         * EFFECTS: if Lululemon Jacket is not null, 
          *          marks the selected Lululemon Jacket as available to wear 
          *          and prints confirmation message that marking was successful
-         *          if invalid input, prints error message asking for valid input entry
+         *          otherwise, does nothing
          */
     private void markAsAvailableToWear() {
-        viewLululemonJackets();
-        if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
-            return;
-        }
-        System.out.println("Please enter the number of the Lululemon Jacket to mark as available to wear: ");
-        try {
-            this.jacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
-            if (jacketNumber >= 0 && jacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
-                LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(jacketNumber);
-                lululemonJacket.setAvailabilityStatus(true);
-                System.out.println("Jacket is marked as available to wear!");
-            } else {
-                throw new NumberFormatException();
-            }
-        } catch (NumberFormatException e) {
-            System.out.println("Not a valid entry. Please enter a valid Jacket number.");
+        this.lululemonJacket = getSelectedJacket("Please enter the # of the jacket to mark as available to wear: ");
+        if (lululemonJacket != null) {
+            lululemonJacket.setAvailabilityStatus(true);
+            System.out.println("Jacket is marked as available to wear!");
         }
     }
-
         /*
-         * REQUIRES: myLululemonJacketCloset is not empty
-         *           valid Lululemon Jacket number from user input 
          * MODIFIES: chosen Lululemon Jacket in myLululemonJacketCloset
-         * EFFECTS: if valid Lululemon Jacket number is entered by user, 
+         * EFFECTS: if Lululemon Jacket is not null, 
          *          marks the selected Lululemon Jacket as unavailable to wear 
          *          and prints confirmation message that marking was successful
-         *          if invalid input, prints error message asking for valid input entry
+         *          otherwise, does nothing
          */
+        
     private void markAsUnavailableToWear() {
-        viewLululemonJackets();
-        if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
-            return;
-        }
-        System.out.println("Please enter the number of the Lululemon Jacket to mark as unavailable to wear: ");
-        try {
-            this.jacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
-            if (jacketNumber >= 0 && jacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
-                LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(jacketNumber);
-                lululemonJacket.setAvailabilityStatus(false);
-                System.out.println("Jacket is marked as unavailable to wear!");
-            } else {
-                throw new NumberFormatException();
-            }
-        } catch (NumberFormatException e) {
-            System.out.println("Not a valid entry. Please enter a valid Jacket number.");
+        this.lululemonJacket = getSelectedJacket("Please enter the # of the jacket to mark as unavailable to wear: ");
+        if (lululemonJacket != null) {
+            lululemonJacket.setAvailabilityStatus(false);
+            System.out.println("Jacket is marked as unavailable to wear!");
         }
     }
 
         /*
-         * REQUIRES: myLululemonJacketCloset is not empty
-         *           valid Lululemon Jacket number from user input 
          * MODIFIES: myLululemonJacketCloset
-         * EFFECTS: if valid Lululemon Jacket number is entered by user, 
+         * EFFECTS: if Lululemon Jacket is not null, 
          *          removes the selected Lululemon Jacket from myLululemonJacketCloset 
          *          and prints confirmation message that removal was successful
-         *          if invalid input, prints error message asking for valid input entry
+         *          otherwise, does nothing
          */
     private void removeLululemonJacket() {
-        viewLululemonJackets();
-        if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
-            return;
-        }
-        System.out.println();
-        System.out.println("Please enter the number of the Lululemon Jacket to remove from closet: ");
-        try {
-            this.jacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
-            if (jacketNumber >= 0 && jacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
-                LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(jacketNumber);
-                myLululemonJacketCloset.removeLululemonJacket(lululemonJacket);
-                System.out.println("Jacket is removed from closet!");
-            } else {
-                throw new NumberFormatException();
-            }
-        } catch (NumberFormatException e) {
-            System.out.println("Not a valid entry. Please enter a valid Jacket number.");
+        this.lululemonJacket = getSelectedJacket("\n Please enter the # of the jacket to remove from closet: ");
+        if (lululemonJacket != null) {
+            myLululemonJacketCloset.removeLululemonJacket(lululemonJacket);
+            System.out.println("Jacket is removed from closet!");
         }
     }
 
