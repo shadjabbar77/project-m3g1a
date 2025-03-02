@@ -1,6 +1,6 @@
 package model;
 
-import exceptions.WashJacketException;
+import exceptions.WashException;
 
 // Represents a Lululemon Jacket with a color, fabric, length, and an availability (to wear) status
 public class LululemonJacket {
@@ -75,7 +75,7 @@ public class LululemonJacket {
         boolean wasAvailable = this.availabilityStatus;
         this.availabilityStatus = false; 
         if (wasAvailable) {
-            throw new WashJacketException("Jacket is unavailable to wear! Wash Jacket :(");
+            throw new WashException("Jacket is unavailable to wear! Wash Jacket :(");
         }
     }
 }
