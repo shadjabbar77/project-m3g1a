@@ -24,7 +24,7 @@ public class MyLululemonJacketCloset {
 
      /*
      * EFFECTS: returns the list of Lululemon jackets in the closet
-     *          throws EmptyClosetException if the list is empty.
+     *          throws EmptyException if the list is empty.
      */
     public ArrayList<LululemonJacket> viewLululemonJackets() {
         if (lululemonJackets.isEmpty()) {
