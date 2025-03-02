@@ -25,7 +25,9 @@ public class MyLululemonJacketClosetConsoleApp {
     }
 
     /*
-     * EFFECTS: starts the application and displays the main menu 
+     * EFFECTS: starts the application, 
+     *          displays the main menu, 
+     *          processes user's input in main menu
      */
     public void start() {
         boolean isProgramRunning = true;
@@ -54,7 +56,7 @@ public class MyLululemonJacketClosetConsoleApp {
     }
 
     /*
-     * EFFECTS: displays the main menu options to the user by printing the menu options to the console
+     * EFFECTS: displays a list of commands that can be used in the main menu
      */
     private void displayMainMenu() {
         System.out.println();
@@ -70,13 +72,13 @@ public class MyLululemonJacketClosetConsoleApp {
     }
 
     /*
-     * REQUIRES: user input for color, fabric, length of the Lululemon Jacket
+     * REQUIRES: user input for color(must not be empty), fabric, length of the Lululemon Jacket
      * MODIFIES: myLululemonJacketCloset
-     * EFFECTS: creates a new Lululemon Jacket with the given inputs 
-     *          at minimum the jacket color user input is required for addition of jacket
-     *          if jacket color is not entered, prints error message
-     *          otherwise, adds the jacket to myLululemonJacketCloset 
+     * EFFECTS: if at minimum the jacket color is entered by user input 
+     *          creates a new Lululemon Jacket with the given inputs 
+     *          adds the jacket to myLululemonJacketCloset 
      *          prints confirmation message after the addition 
+     *          otherwise, if jacket color is not entered, prints error message     
      */
     private void addLululemonJacket() {
         System.out.println("Enter the Lululemon Jacket's Color");
