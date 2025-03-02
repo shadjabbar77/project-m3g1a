@@ -6,6 +6,8 @@ import model.MyLululemonJacketCloset;
 
 import java.util.Scanner;
 
+import exceptions.EmptyException;
+
 
 // Represents the console user interface for the my lululemon jacket closet application
 // Provided functionality to add, view, mark as available, mark as unavailable, 
@@ -108,26 +110,30 @@ public class MyLululemonJacketClosetConsoleApp {
      *          availability status, and descriptions
      */
     private void viewLululemonJackets() {
-        if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
-            System.out.println("The closet is empty!");
-            return;
-        }
-
-        
-        System.out.println("Your Lululemon Jackets: ");
-        System.out.println();
-        for (int i = 0; i < myLululemonJacketCloset.viewLululemonJackets().size(); i++) {
-            LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(i);
-            String status;
-            if (lululemonJacket.getAvailabilityStatus()) {
-                status = "Available To Wear |";
-            } else {
-                status = "Unavailable To Wear |";
+        try {
+            if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
+                System.out.println("The closet is empty!");
+                return;
             }
-            System.out.println((i + 1) + ". " + status + " Color: " + lululemonJacket.getColor() 
-                    + " | Fabric: " + lululemonJacket.getFabric() + " | Length: " + lululemonJacket.getLength());
+        
+            System.out.println("Your Lululemon Jackets: ");
+            System.out.println();
+            for (int i = 0; i < myLululemonJacketCloset.viewLululemonJackets().size(); i++) {
+                LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(i);
+                String status;
+                if (lululemonJacket.getAvailabilityStatus()) {
+                    status = "Available To Wear |";
+                } else {
+                    status = "Unavailable To Wear |";
+                }
+                System.out.println((i + 1) + ". " + status + " Color: " + lululemonJacket.getColor() 
+                        + " | Fabric: " + lululemonJacket.getFabric() + " | Length: " + lululemonJacket.getLength());
+            }
+        } catch (EmptyException e) {
+            System.out.println("The closet is empty!");
         }
     }
+
 
         /*
          * REQUIRES: myLululemonJacketCloset is not empty
