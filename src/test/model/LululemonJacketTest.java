@@ -1,6 +1,5 @@
 package model;
 
-
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -16,7 +15,7 @@ public class LululemonJacketTest {
     }
 
     @Test
-    void testConstructor() { 
+    void testConstructor() {
         assertEquals("Pomegranate", testJacket.getColor());
         assertEquals("Nulu", testJacket.getFabric());
         assertEquals("Hip Length", testJacket.getLength());
@@ -25,11 +24,11 @@ public class LululemonJacketTest {
 
     @Test
     void testSetters() {
-        testJacket.setColor("Hot Red"); 
+        testJacket.setColor("Hot Red");
         assertEquals("Hot Red", testJacket.getColor());
-        testJacket.setFabric("Luon"); 
+        testJacket.setFabric("Luon");
         assertEquals("Luon", testJacket.getFabric());
-        testJacket.setLength("Waist Length"); 
+        testJacket.setLength("Waist Length");
         assertEquals("Waist Length", testJacket.getLength());
     }
 
@@ -69,7 +68,3 @@ public class LululemonJacketTest {
     }
 
 }
-
-
-
-

@@ -8,5 +8,3 @@ public class WashException extends RuntimeException {
     }
 
 }
-
-

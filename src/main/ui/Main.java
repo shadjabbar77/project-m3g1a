@@ -7,7 +7,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println();
         System.out.println("My Lululemon Jacket Closet: Console App :)!");
-        MyLululemonJacketClosetConsoleApp  myLululemonJacketClosetConsoleApp;
+        MyLululemonJacketClosetConsoleApp myLululemonJacketClosetConsoleApp;
         myLululemonJacketClosetConsoleApp = new MyLululemonJacketClosetConsoleApp();
         myLululemonJacketClosetConsoleApp.start();
     }

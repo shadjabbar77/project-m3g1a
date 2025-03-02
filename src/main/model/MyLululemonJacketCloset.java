@@ -1,15 +1,15 @@
 package model;
 
-import java.util.ArrayList; 
+import java.util.ArrayList;
 import exceptions.EmptyException;
 
 // Represents a closet which holds lululemon jackets
 public class MyLululemonJacketCloset {
     private ArrayList<LululemonJacket> lululemonJackets;
 
-    /* 
+    /*
      * EFFECTS: constructs an empty list of lululemon jackets
-    */
+     */
     public MyLululemonJacketCloset() {
         this.lululemonJackets = new ArrayList<>();
     }
@@ -22,9 +22,9 @@ public class MyLululemonJacketCloset {
         lululemonJackets.add(lululemonJacket);
     }
 
-     /*
+    /*
      * EFFECTS: returns the list of Lululemon jackets in the closet
-     *          throws EmptyException if the list is empty.
+     * throws EmptyException if the list is empty.
      */
     public ArrayList<LululemonJacket> viewLululemonJackets() {
         if (lululemonJackets.isEmpty()) {
@@ -33,10 +33,10 @@ public class MyLululemonJacketCloset {
         return lululemonJackets;
     }
 
-     /*
+    /*
      * MODIFIES: this.lululemonJackets (ArrayList<LululemonJacket>)
      * EFFECTS: removes the provided Lululemon Jacket from the closet if it exists
-     *          in the case of duplicates, removes one occurance
+     * in the case of duplicates, removes one occurance
      */
     public void removeLululemonJacket(LululemonJacket lululemonJacket) {
         lululemonJackets.remove(lululemonJacket);
@@ -46,8 +46,7 @@ public class MyLululemonJacketCloset {
      * EFFECTS: returns the number of lululemon jackets in closet
      */
     public int getClosetSize() {
-        return lululemonJackets.size(); 
+        return lululemonJackets.size();
     }
-
 
 }

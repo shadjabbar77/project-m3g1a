@@ -8,8 +8,8 @@ public class LululemonJacket {
     private boolean availabilityStatus;
 
     /*
-     * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length 
-     *          with an available to wear (*clean*) status
+     * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length
+     * with an available to wear (*clean*) status
      */
     public LululemonJacket(String color, String fabric, String length) {
         this.color = color;
@@ -18,17 +18,14 @@ public class LululemonJacket {
         this.availabilityStatus = true;
     }
 
-   
     public void setColor(String newColor) {
         this.color = newColor;
     }
 
-    
     public void setFabric(String newFabric) {
         this.fabric = newFabric;
     }
 
-   
     public void setLength(String newLength) {
         this.length = newLength;
     }
@@ -37,17 +34,14 @@ public class LululemonJacket {
         this.availabilityStatus = newAvailabilityStatus;
     }
 
-   
     public String getColor() {
         return color;
     }
 
-    
     public String getFabric() {
         return fabric;
     }
 
-   
     public String getLength() {
         return length;
     }
@@ -55,7 +49,7 @@ public class LululemonJacket {
     public boolean getAvailabilityStatus() {
         return availabilityStatus;
     }
- 
+
     /*
      * MODIFIES: this
      * EFFECTS: marks the Lululemon Jacket as availible to wear (*clean*)

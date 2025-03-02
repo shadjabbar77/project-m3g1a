@@ -23,7 +23,7 @@ public class MyLululemonJacketClosetTest {
     @Test
     void testConstructor() {
         assertEquals(0, testCloset.getClosetSize());
-    }  
+    }
 
     @Test
     void testAddLululemonJacket() {
@@ -32,26 +32,26 @@ public class MyLululemonJacketClosetTest {
         testCloset.addLululemonJacket(testLululemonJacket);
 
         assertEquals(1, testCloset.getClosetSize());
-        assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket)); 
+        assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket));
     }
 
     @Test
     void testViewLululemonJacketsNotEmpty() {
-        testCloset.addLululemonJacket(testLululemonJacket); 
+        testCloset.addLululemonJacket(testLululemonJacket);
         ArrayList<LululemonJacket> lululemonJackets = testCloset.viewLululemonJackets();
 
         assertNotNull(lululemonJackets);
         assertFalse(lululemonJackets.isEmpty());
-        assertEquals(1, lululemonJackets.size()); 
-        assertEquals("Hot Red", lululemonJackets.get(0).getColor()); 
-        assertEquals("Luon", lululemonJackets.get(0).getFabric()); 
-        assertEquals("Waist Length", lululemonJackets.get(0).getLength()); 
-        assertTrue(lululemonJackets.get(0).getAvailabilityStatus()); 
+        assertEquals(1, lululemonJackets.size());
+        assertEquals("Hot Red", lululemonJackets.get(0).getColor());
+        assertEquals("Luon", lululemonJackets.get(0).getFabric());
+        assertEquals("Waist Length", lululemonJackets.get(0).getLength());
+        assertTrue(lululemonJackets.get(0).getAvailabilityStatus());
     }
 
     @Test
     void testViewLululemonJacketsEmpty() {
-        EmptyException exception = assertThrows(EmptyException.class, () ->  testCloset.viewLululemonJackets());
+        EmptyException exception = assertThrows(EmptyException.class, () -> testCloset.viewLululemonJackets());
         assertEquals("The closet is empty!", exception.getMessage());
     }
 
@@ -65,11 +65,11 @@ public class MyLululemonJacketClosetTest {
 
         testCloset.removeLululemonJacket(testLululemonJacket);
         assertEquals(2, testCloset.getClosetSize());
-        assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket)); 
+        assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket));
 
         testCloset.removeLululemonJacket(testLululemonJacket);
         assertEquals(1, testCloset.getClosetSize());
-        assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket)); 
+        assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket));
     }
 
     @Test
@@ -79,9 +79,8 @@ public class MyLululemonJacketClosetTest {
         assertEquals(1, testCloset.getClosetSize());
         testCloset.addLululemonJacket(testLululemonJacket);
         assertEquals(2, testCloset.getClosetSize());
-        testCloset.removeLululemonJacket(testLululemonJacket); 
+        testCloset.removeLululemonJacket(testLululemonJacket);
         assertEquals(1, testCloset.getClosetSize());
     }
-    
 
 }
