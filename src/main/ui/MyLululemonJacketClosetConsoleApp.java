@@ -167,7 +167,7 @@ public class MyLululemonJacketClosetConsoleApp {
          *          otherwise, does nothing
          */
     private void markAsAvailableToWear() {
-        this.lululemonJacket = getSelectedJacket("Please enter the number of the jacket"
+        this.lululemonJacket = getSelectedJacket("\n Please enter the number of the jacket"
                         + " to mark as available to wear: ");
         if (lululemonJacket != null) {
             lululemonJacket.setAvailabilityStatus(true);
@@ -183,7 +183,7 @@ public class MyLululemonJacketClosetConsoleApp {
          */
 
     private void markAsUnavailableToWear() {
-        this.lululemonJacket = getSelectedJacket("Please enter the number of the jacket"
+        this.lululemonJacket = getSelectedJacket("\n Please enter the number of the jacket"
                         + " to mark as unavailable to wear: ");
         if (lululemonJacket != null) {
             lululemonJacket.setAvailabilityStatus(false);
@@ -199,7 +199,7 @@ public class MyLululemonJacketClosetConsoleApp {
          *          otherwise, does nothing
          */
     private void removeLululemonJacket() {
-        this.lululemonJacket = getSelectedJacket("Please enter the number of the jacket to remove from closet: ");
+        this.lululemonJacket = getSelectedJacket("\n Please enter the number of the jacket to remove from closet: ");
         if (lululemonJacket != null) {
             myLululemonJacketCloset.removeLululemonJacket(lululemonJacket);
             System.out.println("Jacket is removed from closet!");
