@@ -46,7 +46,6 @@ public class LululemonJacketTest {
     void testMarkAsAvailableToWear() {
         WashException exception = assertThrows(WashException.class, () -> testJacket.markAsUnavailableToWear());
         assertEquals("Jacket is unavailable to wear! Wash Jacket :(", exception.getMessage());
-       // assertFalse(testLululemonJacket.getAvailabilityStatus());
 
         testJacket.markAsAvailableToWear();
         assertTrue(testJacket.getAvailabilityStatus());
