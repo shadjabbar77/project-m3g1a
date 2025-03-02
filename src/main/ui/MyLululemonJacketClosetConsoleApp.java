@@ -119,9 +119,9 @@ public class MyLululemonJacketClosetConsoleApp {
             LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(i);
             String status;
             if (lululemonJacket.getAvailabilityStatus()) {
-                status = "Availible To Wear |";
+                status = "Available To Wear |";
             } else {
-                status = "Unavailible To Wear |";
+                status = "Unavailable To Wear |";
             }
             System.out.println((i + 1) + ". " + status + " Color: " + lululemonJacket.getColor() 
                     + " | Fabric: " + lululemonJacket.getFabric() + " | Length: " + lululemonJacket.getLength());
