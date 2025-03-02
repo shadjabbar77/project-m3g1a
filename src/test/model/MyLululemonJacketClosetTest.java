@@ -18,7 +18,6 @@ public class MyLululemonJacketClosetTest {
     void runBefore() {
         testCloset = new MyLululemonJacketCloset();
         testLululemonJacket = new LululemonJacket("Hot Red", "Luon", "Waist Length");
-    
     }
 
     @Test
@@ -34,7 +33,6 @@ public class MyLululemonJacketClosetTest {
 
         assertEquals(1, testCloset.getClosetSize());
         assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket)); 
-
     }
 
     @Test
@@ -72,7 +70,6 @@ public class MyLululemonJacketClosetTest {
         testCloset.removeLululemonJacket(testLululemonJacket);
         assertEquals(1, testCloset.getClosetSize());
         assertTrue(testCloset.viewLululemonJackets().contains(testLululemonJacket)); 
-        
     }
 
     @Test
@@ -84,7 +81,6 @@ public class MyLululemonJacketClosetTest {
         assertEquals(2, testCloset.getClosetSize());
         testCloset.removeLululemonJacket(testLululemonJacket); 
         assertEquals(1, testCloset.getClosetSize());
-        
     }
     
 
