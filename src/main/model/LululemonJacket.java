@@ -68,14 +68,9 @@ public class LululemonJacket {
 
     /*
      * MODIFIES: this
-     * EFFECTS: marks the Lululemon Jacket as unavailible to wear (*laundry*),
-     *          throws WashException if the provided Lululemon Jacket was previously available
+     * EFFECTS: marks the Lululemon Jacket as unavailible to wear (*laundry*)
      */
     public void markAsUnavailableToWear() {
-        boolean wasAvailable = this.availabilityStatus;
-        this.availabilityStatus = false; 
-        if (wasAvailable) {
-            throw new WashException("Wash Jacket :(!");
-        }
+        this.availabilityStatus = false;
     }
 }
