@@ -111,11 +111,8 @@ public class MyLululemonJacketClosetConsoleApp {
      */
     private void viewLululemonJackets() {
         try {
-            if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
-                System.out.println("The closet is empty!");
-                return;
-            }
-        
+            myLululemonJacketCloset.viewLululemonJackets();
+
             System.out.println("Your Lululemon Jackets: ");
             System.out.println();
             for (int i = 0; i < myLululemonJacketCloset.viewLululemonJackets().size(); i++) {
@@ -143,12 +140,10 @@ public class MyLululemonJacketClosetConsoleApp {
          *          otherwise, returns null if input is invalid
          */
     private LululemonJacket getSelectedJacket(String promptMessage) {
-        viewLululemonJackets();
-        if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
-            return null;
-        }
-        System.out.println(promptMessage);
         try {
+            viewLululemonJackets();
+            
+            System.out.println(promptMessage);
             this.jacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
             if (jacketNumber >= 0 && jacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
                 return myLululemonJacketCloset.viewLululemonJackets().get(jacketNumber);
@@ -157,6 +152,9 @@ public class MyLululemonJacketClosetConsoleApp {
             }
         } catch (NumberFormatException e) {
             System.out.println("Not a valid entry. Please enter a valid Jacket number.");
+            return null;
+        } catch (EmptyException e) {
+            System.out.println("The closet is empty!");
             return null;
         }
     }
@@ -201,7 +199,7 @@ public class MyLululemonJacketClosetConsoleApp {
          *          otherwise, does nothing
          */
     private void removeLululemonJacket() {
-        this.lululemonJacket = getSelectedJacket("\n Please enter the number of the jacket to remove from closet: ");
+        this.lululemonJacket = getSelectedJacket("Please enter the number of the jacket to remove from closet: ");
         if (lululemonJacket != null) {
             myLululemonJacketCloset.removeLululemonJacket(lululemonJacket);
             System.out.println("Jacket is removed from closet!");
