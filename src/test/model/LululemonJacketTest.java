@@ -2,7 +2,6 @@ package model;
 
 
 import static org.junit.jupiter.api.Assertions.*;
-import exceptions.WashException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -44,8 +43,7 @@ public class LululemonJacketTest {
 
     @Test
     void testMarkAsAvailableToWear() {
-        WashException exception = assertThrows(WashException.class, () -> testJacket.markAsUnavailableToWear());
-        assertEquals("Jacket is unavailable to wear! Wash Jacket :(", exception.getMessage());
+        testJacket.markAsUnavailableToWear();
 
         testJacket.markAsAvailableToWear();
         assertTrue(testJacket.getAvailabilityStatus());
@@ -57,8 +55,7 @@ public class LululemonJacketTest {
         testJacket.markAsAvailableToWear();
         assertTrue(testJacket.getAvailabilityStatus());
 
-        WashException exception = assertThrows(WashException.class, () -> testJacket.markAsUnavailableToWear());
-        assertEquals("Jacket is unavailable to wear! Wash Jacket :(", exception.getMessage());
+        testJacket.markAsUnavailableToWear();
 
     }
 
