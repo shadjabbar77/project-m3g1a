@@ -48,21 +48,25 @@ public class MyLululemonJacketClosetConsoleApp {
                 default: System.out.println("Not a valid entry. Please try again.");
             }
         }
+        System.out.println();
         System.out.println("Have a lovely, blessed day :)");
+        System.out.println();
     }
 
     /*
      * EFFECTS: displays the main menu options to the user by printing the menu options to the console
      */
     private void displayMainMenu() {
-        System.out.println("My Lululemon Jacket Closet Console App");
+        System.out.println();
+        System.out.println("Please select from one of the following options: ");
+        System.out.println();
         System.out.println("1. Add new a Lululemon Jacket to my closet");
         System.out.println("2. View all my Lululemon Jackets");
         System.out.println("3. Mark my Lululemon Jacket as available to wear (*clean*)");
         System.out.println("4. Mark my Lululemon Jacket as unavailable to wear (*laundry*)");
         System.out.println("5. Remove a Lululemon Jacket from my closet");
         System.out.println("6. Exit Application");
-        System.out.println("Please select an option: ");
+        System.out.println();
     }
 
     /*
@@ -81,6 +85,7 @@ public class MyLululemonJacketClosetConsoleApp {
 
         System.out.println("Enter the Lululemon Jacket's Length");
         String length = scanner.nextLine();
+        System.out.println();
 
         LululemonJacket lululemonJacket = new LululemonJacket(color, fabric, length);
         myLululemonJacketCloset.addLululemonJacket(lululemonJacket);
@@ -98,14 +103,16 @@ public class MyLululemonJacketClosetConsoleApp {
             return;
         }
 
+        
         System.out.println("Your Lululemon Jackets: ");
+        System.out.println();
         for (int i = 0; i < myLululemonJacketCloset.viewLululemonJackets().size(); i++) {
             LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(i);
             String status;
             if (lululemonJacket.getAvailabilityStatus()) {
-                status = "[Jacket is available to wear :)!]";
+                status = "Availible To Wear |";
             } else {
-                status = "[Jacket is unavailable to wear! Wash Jacket :(]";
+                status = "Unavailible To Wear |";
             }
             System.out.println((i + 1) + ". " + status + " Color: " + lululemonJacket.getColor() 
                     + " | Fabric: " + lululemonJacket.getFabric() + " | Length: " + lululemonJacket.getLength());
@@ -184,6 +191,7 @@ public class MyLululemonJacketClosetConsoleApp {
         if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
             return;
         }
+        System.out.println();
         System.out.println("Please enter the number of the Lululemon Jacket to remove from closet: ");
         try {
             this.jacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
