@@ -24,7 +24,7 @@ public class MyLululemonJacketCloset {
 
     /*
      * EFFECTS: returns the list of Lululemon jackets in the closet
-     * throws EmptyException if the list is empty.
+     *          throws EmptyException if the list is empty.
      */
     public ArrayList<LululemonJacket> viewLululemonJackets() {
         if (lululemonJackets.isEmpty()) {
@@ -36,7 +36,7 @@ public class MyLululemonJacketCloset {
     /*
      * MODIFIES: this.lululemonJackets (ArrayList<LululemonJacket>)
      * EFFECTS: removes the provided Lululemon Jacket from the closet if it exists
-     * in the case of duplicates, removes one occurance
+     *          in the case of duplicates, removes one occurance
      */
     public void removeLululemonJacket(LululemonJacket lululemonJacket) {
         lululemonJackets.remove(lululemonJacket);

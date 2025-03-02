@@ -9,7 +9,7 @@ public class LululemonJacket {
 
     /*
      * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length
-     * with an available to wear (*clean*) status
+     *          with an available to wear (*clean*) status
      */
     public LululemonJacket(String color, String fabric, String length) {
         this.color = color;
