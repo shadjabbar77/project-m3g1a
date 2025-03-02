@@ -38,26 +38,19 @@ public class MyLululemonJacketClosetConsoleApp {
             displayMainMenu();
             String choice = scanner.nextLine();
             switch (choice) {
-                case "1":
-                    addLululemonJacket();
+                case "1": addLululemonJacket();
                     break;
-                case "2":
-                    viewLululemonJackets();
+                case "2": viewLululemonJackets();
                     break;
-                case "3":
-                    markAsAvailableToWear();
+                case "3": markAsAvailableToWear();
                     break;
-                case "4":
-                    markAsUnavailableToWear();
+                case "4": markAsUnavailableToWear();
                     break;
-                case "5":
-                    removeLululemonJacket();
+                case "5": removeLululemonJacket();
                     break;
-                case "6":
-                    isProgramRunning = false;
+                case "6": isProgramRunning = false;
                     break;
-                default:
-                    System.out.println("Not a valid entry. Please try again.");
+                default: System.out.println("Not a valid entry. Please try again.");
             }
         }
         System.out.println();
