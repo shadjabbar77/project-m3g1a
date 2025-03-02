@@ -9,67 +9,67 @@ import org.junit.jupiter.api.Test;
 
 // Unit tests for the lululemon jacket class
 public class LululemonJacketTest {
-    private LululemonJacket testLululemonJacket;
+    private LululemonJacket testJacket;
 
     @BeforeEach
     void runBefore() {
-        testLululemonJacket = new LululemonJacket("Pomegranate", "Nulu", "Hip Length");
+        testJacket = new LululemonJacket("Pomegranate", "Nulu", "Hip Length");
     }
 
     @Test
     void testConstructor() { 
-        assertEquals("Pomegranate", testLululemonJacket.getColor());
-        assertEquals("Nulu", testLululemonJacket.getFabric());
-        assertEquals("Hip Length", testLululemonJacket.getLength());
-        assertTrue(testLululemonJacket.getAvailabilityStatus());
+        assertEquals("Pomegranate", testJacket.getColor());
+        assertEquals("Nulu", testJacket.getFabric());
+        assertEquals("Hip Length", testJacket.getLength());
+        assertTrue(testJacket.getAvailabilityStatus());
     }
 
     @Test
     void testSetters() {
-        testLululemonJacket.setColor("Hot Red"); 
-        assertEquals("Hot Red", testLululemonJacket.getColor());
-        testLululemonJacket.setFabric("Luon"); 
-        assertEquals("Luon", testLululemonJacket.getFabric());
-        testLululemonJacket.setLength("Waist Length"); 
-        assertEquals("Waist Length", testLululemonJacket.getLength());
+        testJacket.setColor("Hot Red"); 
+        assertEquals("Hot Red", testJacket.getColor());
+        testJacket.setFabric("Luon"); 
+        assertEquals("Luon", testJacket.getFabric());
+        testJacket.setLength("Waist Length"); 
+        assertEquals("Waist Length", testJacket.getLength());
     }
 
     @Test
     void testGetters() {
-        assertEquals("Pomegranate", testLululemonJacket.getColor());
-        assertEquals("Nulu", testLululemonJacket.getFabric());
-        assertEquals("Hip Length", testLululemonJacket.getLength());
-        assertTrue(testLululemonJacket.getAvailabilityStatus());
+        assertEquals("Pomegranate", testJacket.getColor());
+        assertEquals("Nulu", testJacket.getFabric());
+        assertEquals("Hip Length", testJacket.getLength());
+        assertTrue(testJacket.getAvailabilityStatus());
     }
 
     @Test
     void testMarkAsAvailableToWear() {
-        WashJacketException exception = assertThrows(WashJacketException.class, () -> testLululemonJacket.markAsUnavailableToWear());
+        WashJacketException exception = assertThrows(WashJacketException.class, () -> testJacket.markAsUnavailableToWear());
         assertEquals("Jacket is unavailable to wear! Wash Jacket :(", exception.getMessage());
        // assertFalse(testLululemonJacket.getAvailabilityStatus());
 
-        testLululemonJacket.markAsAvailableToWear();
-        assertTrue(testLululemonJacket.getAvailabilityStatus());
+        testJacket.markAsAvailableToWear();
+        assertTrue(testJacket.getAvailabilityStatus());
 
     }
 
     @Test
     void testMarkAsUnavailableToWearIfWasAvailable() {
-        testLululemonJacket.markAsAvailableToWear();
-        assertTrue(testLululemonJacket.getAvailabilityStatus());
+        testJacket.markAsAvailableToWear();
+        assertTrue(testJacket.getAvailabilityStatus());
 
-        WashJacketException exception = assertThrows(WashJacketException.class, () -> testLululemonJacket.markAsUnavailableToWear());
+        WashJacketException exception = assertThrows(WashJacketException.class, () -> testJacket.markAsUnavailableToWear());
         assertEquals("Jacket is unavailable to wear! Wash Jacket :(", exception.getMessage());
 
     }
 
     @Test
     void testMarkAsUnavailableToWearIfWasNotAvailable() {
-        testLululemonJacket.setAvailabilityStatus(false);
-        assertFalse(testLululemonJacket.getAvailabilityStatus());
+        testJacket.setAvailabilityStatus(false);
+        assertFalse(testJacket.getAvailabilityStatus());
 
-        testLululemonJacket.markAsUnavailableToWear();
-        assertFalse(testLululemonJacket.getAvailabilityStatus());
+        testJacket.markAsUnavailableToWear();
+        assertFalse(testJacket.getAvailabilityStatus());
     }
 
 }
