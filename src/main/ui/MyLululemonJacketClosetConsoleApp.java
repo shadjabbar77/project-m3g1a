@@ -13,7 +13,6 @@ import java.util.Scanner;
 public class MyLululemonJacketClosetConsoleApp {
     private MyLululemonJacketCloset myLululemonJacketCloset;
     private Scanner scanner;
-    private boolean isProgramRunning;
     private int jacketNumber;
 
     /*
@@ -29,7 +28,8 @@ public class MyLululemonJacketClosetConsoleApp {
      * EFFECTS: starts the application and displays the main menu 
      */
     public void start() {
-        while (this.isProgramRunning) {
+        boolean isProgramRunning = true;
+        while (isProgramRunning) {
             displayMainMenu(); 
             String choice = scanner.nextLine();
             switch (choice) {
