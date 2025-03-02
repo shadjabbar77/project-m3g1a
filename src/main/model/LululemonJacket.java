@@ -10,7 +10,8 @@ public class LululemonJacket {
     private boolean availabilityStatus;
 
     /*
-     * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length with an available to wear (*clean*) status
+     * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length 
+     *          with an available to wear (*clean*) status
      */
     public LululemonJacket(String color, String fabric, String length) {
         this.color = color;
@@ -62,7 +63,7 @@ public class LululemonJacket {
      * EFFECTS: marks the Lululemon Jacket as availible to wear (*clean*)
      */
     public void markAsAvailableToWear() {
-      this.availabilityStatus = true;
+        this.availabilityStatus = true;
     }
 
     /*
@@ -76,5 +77,5 @@ public class LululemonJacket {
         if (wasAvailable) {
             throw new WashJacketException("Jacket is unavailable to wear! Wash Jacket :(");
         }
-      }
+    }
 }

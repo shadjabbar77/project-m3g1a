@@ -70,7 +70,7 @@ public class LululemonJacketTest {
 
         testLululemonJacket.markAsUnavailableToWear();
         assertFalse(testLululemonJacket.getAvailabilityStatus());
-}
+    }
 
 }
 

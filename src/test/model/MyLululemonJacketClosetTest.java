@@ -23,7 +23,7 @@ public class MyLululemonJacketClosetTest {
 
     @Test
     void testConstructor() {
-       assertEquals(0, testCloset.getClosetSize());
+        assertEquals(0, testCloset.getClosetSize());
     }  
 
     @Test

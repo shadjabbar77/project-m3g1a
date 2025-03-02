@@ -8,12 +8,13 @@ import java.util.Scanner;
 
 
 // Represents the console user interface for the my lululemon jacket closet application
-// Provided functionality to add, view, mark as available, mark as unavailable, and remove a lululemon jacket within the closet 
+// Provided functionality to add, view, mark as available, mark as unavailable, 
+// and remove a lululemon jacket within the closet 
 public class MyLululemonJacketClosetConsoleApp {
     private MyLululemonJacketCloset myLululemonJacketCloset;
     private Scanner scanner;
     private boolean isProgramRunning;
-    private int lululemonJacketNumber;
+    private int jacketNumber;
 
     /*
      * EFFECTS: constructs an instance of the MyLululemonJacketClosetApp (console ui application) with an empty closet
@@ -31,28 +32,20 @@ public class MyLululemonJacketClosetConsoleApp {
         while (this.isProgramRunning) {
             displayMainMenu(); 
             String choice = scanner.nextLine();
-
             switch (choice) {
-                case "1":
-                    addLululemonJacket();
-                    break;
-                case "2":
-                    viewLululemonJackets();
-                    break;
-                case "3":
-                    markAsAvailableToWear();
-                    break;
-                case "4":
-                    markAsUnavailableToWear();
-                    break;
-                case "5":
-                    removeLululemonJacket();
-                    break;
-                case "6":
-                    isProgramRunning = false;
-                    break;
-                default: 
-                    System.out.println("Not a valid entry. Please try again.");
+                case "1": addLululemonJacket(); 
+                break;
+                case "2": viewLululemonJackets(); 
+                break;
+                case "3": markAsAvailableToWear(); 
+                break;
+                case "4": markAsUnavailableToWear(); 
+                break;
+                case "5": removeLululemonJacket(); 
+                break;
+                case "6": isProgramRunning = false; 
+                break;
+                default: System.out.println("Not a valid entry. Please try again.");
             }
         }
         System.out.println("Have a lovely, blessed day :)");
@@ -114,9 +107,10 @@ public class MyLululemonJacketClosetConsoleApp {
             } else {
                 status = "[Jacket is unavailable to wear! Wash Jacket :(]";
             }
-            System.out.println((i + 1) + ". " + status + " Color: " + lululemonJacket.getColor() + " | Fabric: " + lululemonJacket.getFabric() + " | Length: " + lululemonJacket.getLength());
-            } 
+            System.out.println((i + 1) + ". " + status + " Color: " + lululemonJacket.getColor() 
+                    + " | Fabric: " + lululemonJacket.getFabric() + " | Length: " + lululemonJacket.getLength());
         }
+    }
 
         /*
          * REQUIRES: myLululemonJacketCloset is not empty
@@ -127,26 +121,25 @@ public class MyLululemonJacketClosetConsoleApp {
          *          and prints confirmation message that marking was successful
          *          if invalid input, prints error message asking for valid input entry
          */
-        private void markAsAvailableToWear() {
-            viewLululemonJackets();
-            if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
-                return;
-            }
-
-            System.out.println("Please enter the number of the Lululemon Jacket to mark as available to wear: ");
-            try {
-                this.lululemonJacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
-                if (lululemonJacketNumber >= 0 && lululemonJacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
-                   LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(lululemonJacketNumber);
-                   lululemonJacket.setAvailabilityStatus(true);
-                   System.out.println("Jacket is marked as available to wear!");
-                } else {
-                    throw new NumberFormatException();
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Not a valid entry. Please enter a valid Jacket number.");
-            }
+    private void markAsAvailableToWear() {
+        viewLululemonJackets();
+        if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
+            return;
         }
+        System.out.println("Please enter the number of the Lululemon Jacket to mark as available to wear: ");
+        try {
+            this.jacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
+            if (jacketNumber >= 0 && jacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
+                LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(jacketNumber);
+                lululemonJacket.setAvailabilityStatus(true);
+                System.out.println("Jacket is marked as available to wear!");
+            } else {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Not a valid entry. Please enter a valid Jacket number.");
+        }
+    }
 
         /*
          * REQUIRES: myLululemonJacketCloset is not empty
@@ -157,27 +150,25 @@ public class MyLululemonJacketClosetConsoleApp {
          *          and prints confirmation message that marking was successful
          *          if invalid input, prints error message asking for valid input entry
          */
-        private void markAsUnavailableToWear() {
-            viewLululemonJackets();;
-            if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
-                return; 
-            }
-
-            System.out.println("Please enter the number of the Lululemon Jacket to mark as unavailable to wear: ");
-            try {
-                this.lululemonJacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
-                if (lululemonJacketNumber >= 0 && lululemonJacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
-                   LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(lululemonJacketNumber);
-                   lululemonJacket.setAvailabilityStatus(false);
-                   System.out.println("Jacket is marked as unavailable to wear!");
-                } else {
-                    throw new NumberFormatException();
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Not a valid entry. Please enter a valid Jacket number.");
-            }
-
+    private void markAsUnavailableToWear() {
+        viewLululemonJackets();
+        if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
+            return;
         }
+        System.out.println("Please enter the number of the Lululemon Jacket to mark as unavailable to wear: ");
+        try {
+            this.jacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
+            if (jacketNumber >= 0 && jacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
+                LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(jacketNumber);
+                lululemonJacket.setAvailabilityStatus(false);
+                System.out.println("Jacket is marked as unavailable to wear!");
+            } else {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Not a valid entry. Please enter a valid Jacket number.");
+        }
+    }
 
         /*
          * REQUIRES: myLululemonJacketCloset is not empty
@@ -188,27 +179,25 @@ public class MyLululemonJacketClosetConsoleApp {
          *          and prints confirmation message that removal was successful
          *          if invalid input, prints error message asking for valid input entry
          */
-        private void removeLululemonJacket() {
-            viewLululemonJackets();;
-            if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
-                return;
-            }
-
-            System.out.println("Please enter the number of the Lululemon Jacket to remove from closet: ");
-            try {
-                this.lululemonJacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
-                if (lululemonJacketNumber >= 0 && lululemonJacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
-                   LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(lululemonJacketNumber);
-                   myLululemonJacketCloset.removeLululemonJacket(lululemonJacket);
-                   System.out.println("Jacket is removed from closet!");
-                } else {
-                    throw new NumberFormatException();
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Not a valid entry. Please enter a valid Jacket number.");
-            }
-
+    private void removeLululemonJacket() {
+        viewLululemonJackets();
+        if (myLululemonJacketCloset.viewLululemonJackets().isEmpty()) {
+            return;
         }
+        System.out.println("Please enter the number of the Lululemon Jacket to remove from closet: ");
+        try {
+            this.jacketNumber = Integer.parseInt(scanner.nextLine()) - 1;
+            if (jacketNumber >= 0 && jacketNumber < myLululemonJacketCloset.viewLululemonJackets().size()) {
+                LululemonJacket lululemonJacket = myLululemonJacketCloset.viewLululemonJackets().get(jacketNumber);
+                myLululemonJacketCloset.removeLululemonJacket(lululemonJacket);
+                System.out.println("Jacket is removed from closet!");
+            } else {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Not a valid entry. Please enter a valid Jacket number.");
+        }
+    }
 
 
 }
