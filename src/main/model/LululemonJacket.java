@@ -61,8 +61,12 @@ public class LululemonJacket {
     /*
      * MODIFIES: this
      * EFFECTS: marks the Lululemon Jacket as unavailible to wear (*laundry*)
+     * throws AlreadyUnavailableException if given jacket is already unavailable to wear
      */
     public void markAsUnavailableToWear() {
+        if (!this.availabilityStatus) {
+            throw new AlreadyUnavailableException("Jacket is already unavailable to wear!");
+        }
         this.availabilityStatus = false;
     }
 }
