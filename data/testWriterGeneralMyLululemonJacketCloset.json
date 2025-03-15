@@ -1,15 +1,15 @@
 {
+    "name": "My Lululemon Jacket Closet",
     "lululemonJackets": [
         {
             "color": "Navy",
             "fabric": "Luon",
             "length": "Hip Length"
         },
-        { 
+        {
             "color": "Hot Red",
             "fabric": "Nulu",
-            "length": "Hip Length"  
+            "length": "Hip Length"
         }
-    ],
-    "name": "My Lululemon Jacket Closet"
+    ]
 }
