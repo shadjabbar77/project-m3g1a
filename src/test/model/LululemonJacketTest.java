@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import exceptions.AlreadyUnavailableException;
+
 // Unit tests for the lululemon jacket class
 public class LululemonJacketTest {
     private LululemonJacket testJacket;
@@ -63,8 +65,10 @@ public class LululemonJacketTest {
         testJacket.setAvailabilityStatus(false);
         assertFalse(testJacket.getAvailabilityStatus());
 
-        testJacket.markAsUnavailableToWear();
-        assertFalse(testJacket.getAvailabilityStatus());
+        assertThrows(AlreadyUnavailableException.class, () -> {
+            testJacket.markAsUnavailableToWear();
+        });
+
     }
 
 }
