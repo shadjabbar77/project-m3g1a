@@ -13,13 +13,13 @@ import org.json.*;
 
 // Represents a reader that reads MyLululemonJacketCloset from JSON data stored in file
 public class JsonReader {
-    
+    private String source;
 
     /*
      * EFFECTS: constructs reader to read from source file
      */
     public JsonReader (String source) {
-        // stub
+        this.source = source;
     }
 
     /*
@@ -27,21 +27,31 @@ public class JsonReader {
      * throws IOException if error occurs while reading data from file
      */
     public MyLululemonJacketCloset read() throws IOException {
-       // stub
+        String jsonData = readFile(source);
+        JSONObject jsonObject = new JSONObject(jsonData);
+        return parseMyLululemonJacketCloset(jsonObject);
     }
 
     /*
      * EFFECTS: reads source file as string and returns it
      */
     private String readFile(String source) throws IOException {
-        // stub
+        StringBuilder contentBuilder = new StringBuilder();
+
+        try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
+            stream.forEach(s -> contentBuilder.append(s));
+        }
+        return contentBuilder.toString();
     }
 
     /*
      * EFFECTS: parses MyLululemonJacketCloset from JSON object and returns it
      */
     private MyLululemonJacketCloset parseMyLululemonJacketCloset(JSONObject jsonObject) {
-        // stub
+        String name = jsonObject.getString("name");
+        MyLululemonJacketCloset myLululemonJacketCloset = new MyLululemonJacketCloset(name);
+        addLululemonJackets(myLululemonJacketCloset, jsonObject);
+        return myLululemonJacketCloset;
     }
 
     /*
@@ -49,7 +59,11 @@ public class JsonReader {
      * EFFECTS: parses lululemon jackets from JSON object and adds them to MyLululemonJacketCloset
      */
     private void addLululemonJackets(MyLululemonJacketCloset myLululemonJacketCloset, JSONObject jsonObject) {
-        // stub
+        JSONArray jsonArray = jsonObject.getJSONArray("lululemonJackets");
+        for (Object json : jsonArray) {
+            JSONObject nextLululemonJacket = (JSONObject) json;
+            addLululemonJacket(myLululemonJacketCloset, nextLululemonJacket);
+        }
     }
 
     /*
@@ -57,13 +71,14 @@ public class JsonReader {
      * EFFECTS: parses lululemon jacket from JSON object and adds it to MyLululemonJacketCloset
      */
     private void addLululemonJacket(MyLululemonJacketCloset myLululemonJacketCloset, JSONObject jsonObject) {
-       // stub
+        String color = jsonObject.getString("color");
+        String fabric = jsonObject.getString("fabric");
+        String length = jsonObject.getString("length");
+        LululemonJacket lululemonJacket = new LululemonJacket(color, fabric, length);
+        myLululemonJacketCloset.addLululemonJacket(lululemonJacket);
+        
     }
-   
-    private void addThingy(WorkRoom wr, JSONObject jsonObject) {
-       // stub
-    }
-
     
 
 }
+
