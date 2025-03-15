@@ -4,7 +4,6 @@ import model.LululemonJacket;
 import model.MyLululemonJacketCloset;
 import org.junit.jupiter.api.Test;
 
-import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -17,8 +16,7 @@ class JsonWriterTest extends JsonTest {
     void testWriterInvalidFile() throws IOException {
             MyLululemonJacketCloset myLululemonJacketCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
             JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
-            writer.open();
-            assertThrows(IOException.class, () -> new JsonWriter("./data/my\0illegal:fileName.json").read());
+            assertThrows(IOException.class, () -> new JsonWriter("./data/my\0illegal:fileName.json").open());
     }
 
 
@@ -40,9 +38,9 @@ class JsonWriterTest extends JsonTest {
     @Test 
     void testWriterGeneralMyLululemonJacketCloset() throws IOException {
             MyLululemonJacketCloset myLululemonJacketCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
-            LululemonJacket lululemonJacket1 = new LululemonJacket("Pomegranate", "Luon", "Hip Length");
+            LululemonJacket lululemonJacket1 = new LululemonJacket("Navy", "Luon", "Hip Length");
             lululemonJacket1.setAvailabilityStatus(false);
-            LululemonJacket lululemonJacket2 = new LululemonJacket("Hot Red", "Luon", "Hip Length");
+            LululemonJacket lululemonJacket2 = new LululemonJacket("Hot Red", "Nulu", "Hip Length");
             myLululemonJacketCloset.addLululemonJacket(lululemonJacket1);
             myLululemonJacketCloset.addLululemonJacket(lululemonJacket2);
 
