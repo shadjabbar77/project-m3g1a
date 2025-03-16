@@ -4,12 +4,14 @@
         {
             "color": "Navy",
             "fabric": "Luon",
-            "length": "Hip Length"
+            "length": "Hip Length",
+            "availabilityStatus": false
         },
         {
             "color": "Hot Red",
             "fabric": "Nulu",
-            "length": "Hip Length"
+            "length": "Hip Length",
+            "availabilityStatus": true
         }
     ]
 }
