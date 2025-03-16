@@ -13,6 +13,7 @@ import java.util.List;
 import exceptions.EmptyException;
 
 // Represents a closet which holds lululemon jackets
+// JSON implementation code structure credit from: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 public class MyLululemonJacketCloset implements Writable {
     private String name;
     private ArrayList<LululemonJacket> lululemonJackets;
@@ -54,11 +55,6 @@ public class MyLululemonJacketCloset implements Writable {
         return lululemonJackets;
     }
 
-    // EFFECTS: returns number of lululemon jackets in the closet
-    public int numLululemonJackets() {
-        return lululemonJackets.size();
-    }
-
     /*
      * MODIFIES: this.lululemonJackets (ArrayList<LululemonJacket>)
      * EFFECTS: removes the provided Lululemon Jacket from the closet if it exists
@@ -66,6 +62,13 @@ public class MyLululemonJacketCloset implements Writable {
      */
     public void removeLululemonJacket(LululemonJacket lululemonJacket) {
         lululemonJackets.remove(lululemonJacket);
+    }
+
+    /*
+     * EFFECTS: returns the number of lululemon jackets in closet
+     */
+    public int getClosetSize() {
+        return lululemonJackets.size();
     }
 
     @Override

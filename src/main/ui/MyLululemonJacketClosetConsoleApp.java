@@ -15,6 +15,7 @@ import exceptions.EmptyException;
 // Represents the console user interface for the my lululemon jacket closet application
 // Provided functionality to add, view, mark as available, mark as unavailable, 
 // and remove a lululemon jacket within the closet 
+// JSON implementation code structure credit from: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 public class MyLululemonJacketClosetConsoleApp {
     private static final String JSON_STORE = "./data/mylululemonjacketcloset.json";
     private MyLululemonJacketCloset myLululemonJacketCloset;

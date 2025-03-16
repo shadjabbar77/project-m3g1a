@@ -4,6 +4,7 @@ import java.io.FileNotFoundException;
 
 // Main class for MyLululemonJacketClosetConsoleApp, welcomes the user, and
 // initializes a MyLululemonJacketClosetConsoleApp object and starts the console-based user interface
+// JSON implementation code structure credit from: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 public class Main {
 
     public static void main(String[] args) {

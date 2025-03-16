@@ -6,6 +6,7 @@ import exceptions.AlreadyUnavailableException;
 import persistence.Writable;
 
 // Represents a Lululemon Jacket with a color, fabric, length, and an availability (to wear) status
+// JSON implementation code structure credit from: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 public class LululemonJacket implements Writable {
     private String color;
     private String fabric;

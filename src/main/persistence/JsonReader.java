@@ -12,6 +12,7 @@ import java.util.stream.Stream;
 import org.json.*;
 
 // Represents a reader that reads MyLululemonJacketCloset from JSON data stored in file
+// JSON implementation code structure credit from: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 public class JsonReader {
     private String source;
 
@@ -77,7 +78,7 @@ public class JsonReader {
         String fabric = jsonObject.getString("fabric");
         String length = jsonObject.getString("length");
         LululemonJacket lululemonJacket = new LululemonJacket(color, fabric, length);
-        
+
         if (jsonObject.has("availabilityStatus") && !jsonObject.getBoolean("availabilityStatus")) {
             lululemonJacket.setAvailabilityStatus(false);
         }

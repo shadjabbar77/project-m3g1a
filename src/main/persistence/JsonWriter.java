@@ -6,6 +6,7 @@ import org.json.JSONObject;
 import java.io.*;
 
 // Represents a writer which writes JSON representation of MyLululemonJacketCloset to file
+// JSON implementation code structure credit from: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 public class JsonWriter {
     private static final int TAB = 4;
     private String destination;
