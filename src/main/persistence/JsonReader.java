@@ -77,8 +77,10 @@ public class JsonReader {
         String fabric = jsonObject.getString("fabric");
         String length = jsonObject.getString("length");
         LululemonJacket lululemonJacket = new LululemonJacket(color, fabric, length);
+        
+        if (jsonObject.has("availabilityStatus") && !jsonObject.getBoolean("availabilityStatus")) {
+            lululemonJacket.setAvailabilityStatus(false);
+        }
         myLululemonJacketCloset.addLululemonJacket(lululemonJacket);
-
     }
-
 }
