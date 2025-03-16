@@ -2,11 +2,10 @@ package persistence;
 
 
 import model.LululemonJacket;
-import model.MyLululemonJacketCloset;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-// Unit tests JsonTest // TODO: check this 
+// Unit tests JsonTest  
 public class JsonTest {
     protected void checkLululemonJacket(String color, String fabric, String length, LululemonJacket lululemonJacket) {
         assertEquals(color, lululemonJacket.getColor());
