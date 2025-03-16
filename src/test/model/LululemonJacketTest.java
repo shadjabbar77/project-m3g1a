@@ -65,10 +65,7 @@ public class LululemonJacketTest {
         testJacket.setAvailabilityStatus(false);
         assertFalse(testJacket.getAvailabilityStatus());
 
-        assertThrows(AlreadyUnavailableException.class, () -> {
-            testJacket.markAsUnavailableToWear();
-        });
-
+        assertThrows(AlreadyUnavailableException.class, () -> testJacket.markAsUnavailableToWear());
     }
 
 }
