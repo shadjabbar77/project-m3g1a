@@ -1,9 +1,12 @@
 package model;
 
+import org.json.JSONObject;
+
 import exceptions.AlreadyUnavailableException;
+import persistence.Writable;
 
 // Represents a Lululemon Jacket with a color, fabric, length, and an availability (to wear) status
-public class LululemonJacket {
+public class LululemonJacket implements Writable {
     private String color;
     private String fabric;
     private String length;
@@ -70,5 +73,20 @@ public class LululemonJacket {
             throw new AlreadyUnavailableException("Jacket is already unavailable to wear!");
         }
         this.availabilityStatus = false;
+    }
+
+
+     // EFFECTS: returns string representation of this lululemon jacket
+    public String toString() {
+        return color + ": " + fabric + length;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("color", color);
+        json.put("fabric", fabric);
+        json.put("length", length);
+        return json;
     }
 }
