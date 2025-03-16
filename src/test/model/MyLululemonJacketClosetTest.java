@@ -16,7 +16,7 @@ public class MyLululemonJacketClosetTest {
 
     @BeforeEach
     void runBefore() {
-        testCloset = new MyLululemonJacketCloset();
+        testCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
         testLululemonJacket = new LululemonJacket("Hot Red", "Luon", "Waist Length");
     }
 
