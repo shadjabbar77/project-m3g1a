@@ -14,7 +14,7 @@ public class LululemonJacket implements Writable {
 
     /*
      * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length
-     *          with an available to wear (*clean*) status
+     * with an available to wear (*clean*) status
      */
     public LululemonJacket(String color, String fabric, String length) {
         this.color = color;
@@ -66,7 +66,8 @@ public class LululemonJacket implements Writable {
     /*
      * MODIFIES: this
      * EFFECTS: marks the Lululemon Jacket as unavailible to wear (*laundry*)
-     * throws AlreadyUnavailableException if given jacket is already unavailable to wear
+     * throws AlreadyUnavailableException if given jacket is already unavailable to
+     * wear
      */
     public void markAsUnavailableToWear() {
         if (!this.availabilityStatus) {
@@ -75,8 +76,7 @@ public class LululemonJacket implements Writable {
         this.availabilityStatus = false;
     }
 
-
-     // EFFECTS: returns string representation of this lululemon jacket
+    // EFFECTS: returns string representation of this lululemon jacket
     public String toString() {
         return color + ": " + fabric + length;
     }

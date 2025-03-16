@@ -18,7 +18,8 @@ public class MyLululemonJacketCloset implements Writable {
     private ArrayList<LululemonJacket> lululemonJackets;
 
     /*
-     * EFFECTS: constructs a closet with a name and an empty list of lululemon jackets 
+     * EFFECTS: constructs a closet with a name and an empty list of lululemon
+     * jackets
      */
     public MyLululemonJacketCloset(String name) {
         this.name = name;
@@ -33,7 +34,7 @@ public class MyLululemonJacketCloset implements Writable {
         lululemonJackets.add(lululemonJacket);
     }
 
-     // EFFECTS: returns an unmodifiable list of Lululemon Jackets in the closet
+    // EFFECTS: returns an unmodifiable list of Lululemon Jackets in the closet
     public List<LululemonJacket> getLululemonJackets() {
         return Collections.unmodifiableList(lululemonJackets);
     }
@@ -44,7 +45,7 @@ public class MyLululemonJacketCloset implements Writable {
 
     /*
      * EFFECTS: returns the list of Lululemon jackets in the closet
-     *          throws EmptyException if the list is empty.
+     * throws EmptyException if the list is empty.
      */
     public ArrayList<LululemonJacket> viewLululemonJackets() {
         if (lululemonJackets.isEmpty()) {
@@ -58,11 +59,10 @@ public class MyLululemonJacketCloset implements Writable {
         return lululemonJackets.size();
     }
 
-
     /*
      * MODIFIES: this.lululemonJackets (ArrayList<LululemonJacket>)
      * EFFECTS: removes the provided Lululemon Jacket from the closet if it exists
-     *          in the case of duplicates, removes one occurance
+     * in the case of duplicates, removes one occurance
      */
     public void removeLululemonJacket(LululemonJacket lululemonJacket) {
         lululemonJackets.remove(lululemonJacket);
@@ -74,7 +74,6 @@ public class MyLululemonJacketCloset implements Writable {
     public int getClosetSize() {
         return lululemonJackets.size();
     }
-
 
     @Override
     public JSONObject toJson() {

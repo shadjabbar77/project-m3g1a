@@ -10,7 +10,6 @@ public class JsonWriter {
     private static final int TAB = 4;
     private String destination;
     private PrintWriter writer;
-    
 
     // EFFECTS: constructs writer to write to destination file
     public JsonWriter(String destination) {
@@ -18,7 +17,8 @@ public class JsonWriter {
     }
 
     // MODIFIES: this
-    // EFFECTS: opens writer; throws FileNotFoundException if destination file cannot
+    // EFFECTS: opens writer; throws FileNotFoundException if destination file
+    // cannot
     // be opened for writing
     public void open() throws FileNotFoundException {
         writer = new PrintWriter(new File(destination));
@@ -27,14 +27,14 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS: writes JSON representation of MyLululemonJacketCloset to file
     public void write(MyLululemonJacketCloset myLululemonJacketCloset) {
-       JSONObject json = myLululemonJacketCloset.toJson(); // TODO: add tojson in closet;
-       saveToFile(json.toString(TAB)); 
+        JSONObject json = myLululemonJacketCloset.toJson();
+        saveToFile(json.toString(TAB));
     }
 
     // MODIFIES: this
     // EFFECTS: closes writer
     public void close() {
-       writer.close();
+        writer.close();
     }
 
     // MODIFIES: this
@@ -43,6 +43,3 @@ public class JsonWriter {
         writer.print(json);
     }
 }
-
-
-

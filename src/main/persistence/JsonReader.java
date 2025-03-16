@@ -18,7 +18,7 @@ public class JsonReader {
     /*
      * EFFECTS: constructs reader to read from source file
      */
-    public JsonReader (String source) {
+    public JsonReader(String source) {
         this.source = source;
     }
 
@@ -56,7 +56,8 @@ public class JsonReader {
 
     /*
      * MODIFIES: myLululemonJacketCloset
-     * EFFECTS: parses lululemon jackets from JSON object and adds them to MyLululemonJacketCloset
+     * EFFECTS: parses lululemon jackets from JSON object and adds them to
+     * MyLululemonJacketCloset
      */
     private void addLululemonJackets(MyLululemonJacketCloset myLululemonJacketCloset, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("lululemonJackets");
@@ -68,7 +69,8 @@ public class JsonReader {
 
     /*
      * MODIFIES: myLululemonJacketCloset
-     * EFFECTS: parses lululemon jacket from JSON object and adds it to MyLululemonJacketCloset
+     * EFFECTS: parses lululemon jacket from JSON object and adds it to
+     * MyLululemonJacketCloset
      */
     private void addLululemonJacket(MyLululemonJacketCloset myLululemonJacketCloset, JSONObject jsonObject) {
         String color = jsonObject.getString("color");
@@ -76,9 +78,7 @@ public class JsonReader {
         String length = jsonObject.getString("length");
         LululemonJacket lululemonJacket = new LululemonJacket(color, fabric, length);
         myLululemonJacketCloset.addLululemonJacket(lululemonJacket);
-        
+
     }
-    
 
 }
-
