@@ -68,13 +68,6 @@ public class MyLululemonJacketCloset implements Writable {
         lululemonJackets.remove(lululemonJacket);
     }
 
-    /*
-     * EFFECTS: returns the number of lululemon jackets in closet
-     */
-    public int getClosetSize() {
-        return lululemonJackets.size();
-    }
-
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
