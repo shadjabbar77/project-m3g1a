@@ -15,5 +15,5 @@ For My Lululemon Jacket Closet application, the user stories include:
 - As a user, I want to be able to (view the) list (of) *Lululemon jackets* in my closet
 - As a user, I want to be able to mark a *Lululemon jacket* as *available* to wear (*clean*) and as *unavailable* to wear (*laundry*)
 - As a user, I want to be able to remove a *Lululemon jacket* from my closet
-- As a user, when I select the quit option from the application menu, I want to be reminded to save My Lululemon Jacket Closet to file and have the option to do so or not
-- As a user, when I start the application, I want to be given the option to load My Lululemon Jacket Closet from file
+- As a user, I want to be able to save My Lululemon Jacket Closet to file (if I so choose)
+- As a user, I want to be able to be able to load My Lululemon Jacket Closet from file (if I so choose)
