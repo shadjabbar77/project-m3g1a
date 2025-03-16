@@ -14,47 +14,45 @@ class JsonWriterTest extends JsonTest {
 
     @Test 
     void testWriterInvalidFile() throws IOException {
-            MyLululemonJacketCloset myLululemonJacketCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
-            JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
-            assertThrows(IOException.class, () -> new JsonWriter("./data/my\0illegal:fileName.json").open());
+        assertThrows(IOException.class, () -> new JsonWriter("./data/my\0illegal:fileName.json").open());
     }
 
 
     
     @Test 
     void testWriterEmptyMyLululemonJacketCloset() throws IOException {
-            MyLululemonJacketCloset myLululemonJacketCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
-            JsonWriter writer = new JsonWriter("./data/testWriterEmptyMyLululemonJacketCloset.json");
-            writer.open();
-            writer.write(myLululemonJacketCloset);
-            writer.close();
-
-            JsonReader reader = new JsonReader("./data/testWriterEmptyMyLululemonJacketCloset.json");
-            myLululemonJacketCloset = reader.read();
-            assertEquals(0, myLululemonJacketCloset.numLululemonJackets());
+        MyLululemonJacketCloset myLululemonJacketCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
+        JsonWriter writer = new JsonWriter("./data/testWriterEmptyMyLululemonJacketCloset.json");
+        writer.open();
+        writer.write(myLululemonJacketCloset);
+        writer.close();
+        
+        JsonReader reader = new JsonReader("./data/testWriterEmptyMyLululemonJacketCloset.json");
+        myLululemonJacketCloset = reader.read();
+        assertEquals(0, myLululemonJacketCloset.numLululemonJackets());
 
     }
     
     @Test 
     void testWriterGeneralMyLululemonJacketCloset() throws IOException {
-            MyLululemonJacketCloset myLululemonJacketCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
-            LululemonJacket lululemonJacket1 = new LululemonJacket("Navy", "Luon", "Hip Length");
-            lululemonJacket1.setAvailabilityStatus(false);
-            LululemonJacket lululemonJacket2 = new LululemonJacket("Hot Red", "Nulu", "Hip Length");
-            myLululemonJacketCloset.addLululemonJacket(lululemonJacket1);
-            myLululemonJacketCloset.addLululemonJacket(lululemonJacket2);
-
-            JsonWriter writer = new JsonWriter("./data/testWriterGeneralMyLululemonJacketCloset.json");
-            writer.open();
-            writer.write(myLululemonJacketCloset);
-            writer.close();
-
-            JsonReader reader = new JsonReader("./data/testWriterGeneralMyLululemonJacketCloset.json");
-            myLululemonJacketCloset = reader.read();
-            ArrayList<LululemonJacket> lululemonJackets = myLululemonJacketCloset.viewLululemonJackets();
-            assertEquals(2, lululemonJackets.size());
-            checkLululemonJacket("Navy", "Luon", "Hip Length", lululemonJackets.get(0));
-            checkLululemonJacket("Hot Red", "Nulu", "Hip Length", lululemonJackets.get(1));
+        MyLululemonJacketCloset myLululemonJacketCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
+        LululemonJacket lululemonJacket1 = new LululemonJacket("Navy", "Luon", "Hip Length");
+        lululemonJacket1.setAvailabilityStatus(false);
+        LululemonJacket lululemonJacket2 = new LululemonJacket("Hot Red", "Nulu", "Hip Length");
+        myLululemonJacketCloset.addLululemonJacket(lululemonJacket1);
+        myLululemonJacketCloset.addLululemonJacket(lululemonJacket2);
+        
+        JsonWriter writer = new JsonWriter("./data/testWriterGeneralMyLululemonJacketCloset.json");
+        writer.open();
+        writer.write(myLululemonJacketCloset);
+        writer.close();
+        
+        JsonReader reader = new JsonReader("./data/testWriterGeneralMyLululemonJacketCloset.json");
+        myLululemonJacketCloset = reader.read();
+        ArrayList<LululemonJacket> lululemonJackets = myLululemonJacketCloset.viewLululemonJackets();
+        assertEquals(2, lululemonJackets.size());
+        checkLululemonJacket("Navy", "Luon", "Hip Length", lululemonJackets.get(0));
+        checkLululemonJacket("Hot Red", "Nulu", "Hip Length", lululemonJackets.get(1));
     }
 
 }
