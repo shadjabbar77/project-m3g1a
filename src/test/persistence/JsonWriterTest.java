@@ -29,7 +29,7 @@ class JsonWriterTest extends JsonTest {
         
         JsonReader reader = new JsonReader("./data/testWriterEmptyMyLululemonJacketCloset.json");
         myLululemonJacketCloset = reader.read();
-        assertEquals(0, myLululemonJacketCloset.numLululemonJackets());
+        assertEquals(0, myLululemonJacketCloset.getClosetSize());
 
     }
     
@@ -51,8 +51,8 @@ class JsonWriterTest extends JsonTest {
         myLululemonJacketCloset = reader.read();
         ArrayList<LululemonJacket> lululemonJackets = myLululemonJacketCloset.viewLululemonJackets();
         assertEquals(2, lululemonJackets.size());
-        checkLululemonJacket("Navy", "Luon", "Hip Length", lululemonJackets.get(0));
-        checkLululemonJacket("Hot Red", "Nulu", "Hip Length", lululemonJackets.get(1));
+        checkLululemonJacket("Navy", "Luon", "Hip Length", false, lululemonJackets.get(0));
+        checkLululemonJacket("Hot Red", "Nulu", "Hip Length", true, lululemonJackets.get(1));
     }
 
 }
