@@ -2,13 +2,13 @@ package persistence;
 
 import model.LululemonJacket;
 import model.MyLululemonJacketCloset;
+
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 class JsonReaderTest extends JsonTest {
@@ -24,7 +24,7 @@ class JsonReaderTest extends JsonTest {
         JsonReader reader = new JsonReader("./data/testReaderEmptyCloset.json");
         MyLululemonJacketCloset myLululemonJacketCloset = reader.read();
         assertEquals("My Lululemon Jacket Closet", myLululemonJacketCloset.getName());
-        assertEquals(0, myLululemonJacketCloset.numLululemonJackets());
+        assertEquals(0, myLululemonJacketCloset.getClosetSize());
     }
 
 
@@ -34,10 +34,10 @@ class JsonReaderTest extends JsonTest {
         MyLululemonJacketCloset myLululemonJacketCloset = reader.read();
         assertEquals("My Lululemon Jacket Closet", myLululemonJacketCloset.getName());
         List<LululemonJacket> lululemonJackets = myLululemonJacketCloset.getLululemonJackets();
-        assertEquals(2, lululemonJackets.size());
-        checkLululemonJacket("Hot Red", "Nulu", "Hip Length", lululemonJackets.get(0));
-        checkLululemonJacket("Navy", "Nulu", "Hip Length", lululemonJackets.get(1));
+        assertEquals(3, lululemonJackets.size());
+        checkLululemonJacket("Hot Red", "Nulu", "Hip Length", true, lululemonJackets.get(0));
+        checkLululemonJacket("Navy", "Nulu", "Hip Length", false, lululemonJackets.get(1));
+        checkLululemonJacket("Garnet", "Velvet", "Hip Length", true, lululemonJackets.get(2));
     }
 
-    
 }
