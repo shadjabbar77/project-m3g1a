@@ -53,54 +53,87 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: Initializes the GUI components and layout
     private void initializeGraphics() {
-        setLayout(new BorderLayout());
-        setMinimumSize(new Dimension(800, 600));
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null); // Center on screen  
-        
-        // Load jacket icon or create a default one
-        try {
-            lululemonJacketIcon = new ImageIcon("./data/images/lululemonjacket_icon.png");
-            // Check if the image was actually loaded
-            if (lululemonJacketIcon.getIconWidth() <= 0) {
-                throw new Exception("Icon not loaded properly");
-            }
-        } catch (Exception e) {
-            // Create a simple default icon
-            BufferedImage defaultImg = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-            Graphics2D g2d = defaultImg.createGraphics();
-            g2d.setColor(Color.BLUE);
-            g2d.fillOval(0, 0, 16, 16);
-            g2d.dispose();
-            lululemonJacketIcon = new ImageIcon(defaultImg);
-        }
-        
-        
-        // Add splash screen
+        setupFrameProperties();
+        loadJacketIcon();
         displaySplashScreen();
-        
-        // Create panels
         createLululemonJacketsPanel();
         createButtonPanel();
-        
-        // Add header with closet name
-        JLabel headerLabel = new JLabel(myLululemonJacketCloset.getName(), JLabel.CENTER);
-        headerLabel.setFont(new Font("Arial", Font.BOLD, 24));
-        headerLabel.setBorder(new EmptyBorder(20, 0, 20, 0));
-        add(headerLabel, BorderLayout.NORTH);
-        
+        addHeaderLabel();
         refreshLululemonJacketsPanel();
         pack();
         setVisible(true);
     }
     
+    // MODIFIES: this
+    // EFFECTS: Sets up the basic frame properties
+    private void setupFrameProperties() {
+        setLayout(new BorderLayout());
+        setMinimumSize(new Dimension(800, 600));
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+    }
+    
+    // MODIFIES: this, lululemonJacketIcon
+    // EFFECTS: Loads jacket icon or creates a default one
+    private void loadJacketIcon() {
+        try {
+            lululemonJacketIcon = new ImageIcon("./data/images/lululemonjacket_icon.png");
+            if (lululemonJacketIcon.getIconWidth() <= 0) {
+                throw new Exception("Icon not loaded properly");
+            }
+        } catch (Exception e) {
+            createDefaultIcon();
+        }
+    }
+    
+    // MODIFIES: lululemonJacketIcon
+    // EFFECTS: Creates a simple default icon when image loading fails
+    private void createDefaultIcon() {
+        BufferedImage defaultImg = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = defaultImg.createGraphics();
+        g2d.setColor(Color.BLUE);
+        g2d.fillOval(0, 0, 16, 16);
+        g2d.dispose();
+        lululemonJacketIcon = new ImageIcon(defaultImg);
+    }
+    
+    // MODIFIES: this
+    // EFFECTS: Adds the header label to the frame
+    private void addHeaderLabel() {
+        JLabel headerLabel = new JLabel(myLululemonJacketCloset.getName(), JLabel.CENTER);
+        headerLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        headerLabel.setBorder(new EmptyBorder(20, 0, 20, 0));
+        add(headerLabel, BorderLayout.NORTH);
+    }
+    
     // EFFECTS: Displays a splash screen with the application logo
     private void displaySplashScreen() {
         JWindow splashScreen = new JWindow();
+        JPanel content = createSplashScreenContent();
+        splashScreen.setContentPane(content);
+        splashScreen.pack();
+        splashScreen.setLocationRelativeTo(null);
+        splashScreen.setVisible(true);
+        
+        // Close splash after 2 seconds
+        Timer timer = new Timer(2000, e -> splashScreen.dispose());
+        timer.setRepeats(false);
+        timer.start();
+    }
+    
+    // EFFECTS: Creates the content panel for the splash screen
+    private JPanel createSplashScreenContent() {
         JPanel content = new JPanel(new BorderLayout());
         content.setBorder(BorderFactory.createLineBorder(Color.GRAY, 1));
         
-        // Create a logo panel with icon and text
+        JPanel logoPanel = createSplashScreenLogoPanel();
+        content.add(logoPanel, BorderLayout.CENTER);
+        
+        return content;
+    }
+    
+    // EFFECTS: Creates the logo panel for the splash screen
+    private JPanel createSplashScreenLogoPanel() {
         JPanel logoPanel = new JPanel(new BorderLayout());
         JLabel iconLabel = new JLabel(lululemonJacketIcon);
         iconLabel.setHorizontalAlignment(JLabel.CENTER);
@@ -115,16 +148,7 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         logoPanel.setBackground(Color.WHITE);
         logoPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
         
-        content.add(logoPanel, BorderLayout.CENTER);
-        splashScreen.setContentPane(content);
-        splashScreen.pack();
-        splashScreen.setLocationRelativeTo(null);
-        splashScreen.setVisible(true);
-        
-        // Close splash after 2 seconds
-        Timer timer = new Timer(2000, e -> splashScreen.dispose());
-        timer.setRepeats(false);
-        timer.start();
+        return logoPanel;
     }
 
     // MODIFIES: this
@@ -146,16 +170,27 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 20, 20));
         
-        addLululemonJacketButton = new JButton("Add New Lululemon Jacket");
-        viewAvailableLululemonJacketsButton = new JButton("View Available Lululemon Jackets");
-        
-        addLululemonJacketButton.addActionListener(new AddLululemonJacketListener());
-        viewAvailableLululemonJacketsButton.addActionListener(new ViewAvailableLululemonJacketsListener());
+        createButtons();
+        addButtonListeners();
         
         buttonPanel.add(addLululemonJacketButton);
         buttonPanel.add(viewAvailableLululemonJacketsButton);
         
         add(buttonPanel, BorderLayout.SOUTH);
+    }
+    
+    // MODIFIES: this
+    // EFFECTS: Creates the buttons for the button panel
+    private void createButtons() {
+        addLululemonJacketButton = new JButton("Add New Lululemon Jacket");
+        viewAvailableLululemonJacketsButton = new JButton("View Available Lululemon Jackets");
+    }
+    
+    // MODIFIES: this
+    // EFFECTS: Adds action listeners to the buttons
+    private void addButtonListeners() {
+        addLululemonJacketButton.addActionListener(new AddLululemonJacketListener());
+        viewAvailableLululemonJacketsButton.addActionListener(new ViewAvailableLululemonJacketsListener());
     }
     
     // MODIFIES: this
@@ -166,17 +201,29 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         List<LululemonJacket> myLululemonJackets = myLululemonJacketCloset.getLululemonJackets();
         
         if (myLululemonJackets.isEmpty()) {
-            JLabel emptyLabel = new JLabel("No Lululemon Jackets in closet", JLabel.CENTER);
-            emptyLabel.setFont(new Font("Arial", Font.ITALIC, 14));
-            lululemonJacketsPanel.add(emptyLabel);
+            addEmptyClosetLabel();
         } else {
-            for (LululemonJacket lululemonJacket : myLululemonJackets) {
-                lululemonJacketsPanel.add(createLululemonJacketPanel(lululemonJacket));
-            }
+            addLululemonJacketPanels(myLululemonJackets);
         }
         
         lululemonJacketsPanel.revalidate();
         lululemonJacketsPanel.repaint();
+    }
+    
+    // MODIFIES: lululemonJacketsPanel
+    // EFFECTS: Adds an "empty closet" label to the panel
+    private void addEmptyClosetLabel() {
+        JLabel emptyLabel = new JLabel("No Lululemon Jackets in closet", JLabel.CENTER);
+        emptyLabel.setFont(new Font("Arial", Font.ITALIC, 14));
+        lululemonJacketsPanel.add(emptyLabel);
+    }
+    
+    // MODIFIES: lululemonJacketsPanel
+    // EFFECTS: Adds panels for each lululemon jacket to the main panel
+    private void addLululemonJacketPanels(List<LululemonJacket> jackets) {
+        for (LululemonJacket lululemonJacket : jackets) {
+            lululemonJacketsPanel.add(createLululemonJacketPanel(lululemonJacket));
+        }
     }
     
     // EFFECTS: Creates a panel to display information about a single lululemon jacket
@@ -184,18 +231,8 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createEtchedBorder());
         
-        JLabel iconLabel = new JLabel(lululemonJacketIcon);
-        iconLabel.setBorder(new EmptyBorder(5, 10, 5, 10));
-        
-        JPanel infoPanel = new JPanel(new GridLayout(0, 1));
-        infoPanel.add(new JLabel("Color: " + lululemonJacket.getColor()));
-        infoPanel.add(new JLabel("Fabric: " + lululemonJacket.getFabric()));
-        infoPanel.add(new JLabel("Length: " + lululemonJacket.getLength()));
-        
-        String statusText = lululemonJacket.getAvailabilityStatus() ? "Available to Wear" : "Not Available"; 
-        JLabel statusLabel = new JLabel("Status: " + statusText);
-        statusLabel.setForeground(lululemonJacket.getAvailabilityStatus() ? new Color(0, 128, 0) : Color.RED);
-        infoPanel.add(statusLabel);
+        JLabel iconLabel = createJacketIconLabel();
+        JPanel infoPanel = createJacketInfoPanel(lululemonJacket);
         
         panel.add(iconLabel, BorderLayout.WEST);
         panel.add(infoPanel, BorderLayout.CENTER);
@@ -206,6 +243,28 @@ public class MyLululemonJacketClosetGUI extends JFrame {
                 BorderFactory.createEtchedBorder()));
         
         return panel;
+    }
+    
+    // EFFECTS: Creates an icon label for a jacket panel
+    private JLabel createJacketIconLabel() {
+        JLabel iconLabel = new JLabel(lululemonJacketIcon);
+        iconLabel.setBorder(new EmptyBorder(5, 10, 5, 10));
+        return iconLabel;
+    }
+    
+    // EFFECTS: Creates an info panel for a jacket panel with all jacket details
+    private JPanel createJacketInfoPanel(LululemonJacket jacket) {
+        JPanel infoPanel = new JPanel(new GridLayout(0, 1));
+        infoPanel.add(new JLabel("Color: " + jacket.getColor()));
+        infoPanel.add(new JLabel("Fabric: " + jacket.getFabric()));
+        infoPanel.add(new JLabel("Length: " + jacket.getLength()));
+        
+        String statusText = jacket.getAvailabilityStatus() ? "Available to Wear" : "Not Available"; 
+        JLabel statusLabel = new JLabel("Status: " + statusText);
+        statusLabel.setForeground(jacket.getAvailabilityStatus() ? new Color(0, 128, 0) : Color.RED);
+        infoPanel.add(statusLabel);
+        
+        return infoPanel;
     }
     
     // MODIFIES: this
@@ -282,7 +341,12 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     private class AddLululemonJacketListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            // Show dialog to get lululemon jacket information
+            JPanel inputPanel = createAddJacketInputPanel();
+            showAddJacketDialog(inputPanel);
+        }
+        
+        // EFFECTS: Creates the input panel for adding a new jacket
+        private JPanel createAddJacketInputPanel() {
             JTextField colorField = new JTextField();
             JTextField fabricField = new JTextField();
             JTextField lengthField = new JTextField();
@@ -298,6 +362,17 @@ public class MyLululemonJacketClosetGUI extends JFrame {
             inputPanel.add(new JLabel("Status:"));
             inputPanel.add(availableCheckBox);
             
+            // Store fields as panel properties for later access
+            inputPanel.putClientProperty("colorField", colorField);
+            inputPanel.putClientProperty("fabricField", fabricField);
+            inputPanel.putClientProperty("lengthField", lengthField);
+            inputPanel.putClientProperty("availableCheckBox", availableCheckBox);
+            
+            return inputPanel;
+        }
+        
+        // EFFECTS: Shows the dialog for adding a new jacket and processes the input
+        private void showAddJacketDialog(JPanel inputPanel) {
             int result = JOptionPane.showConfirmDialog(
                     MyLululemonJacketClosetGUI.this,
                     inputPanel,
@@ -306,40 +381,64 @@ public class MyLululemonJacketClosetGUI extends JFrame {
                     JOptionPane.PLAIN_MESSAGE);
                     
             if (result == JOptionPane.OK_OPTION) {
-                try {
-                    String color = colorField.getText().trim();
-                    String fabric = fabricField.getText().trim();
-                    String length = lengthField.getText().trim();
-                    boolean available = availableCheckBox.isSelected();
-                    
-                    if (color.isEmpty() || fabric.isEmpty() || length.isEmpty()) {
-                        throw new IllegalArgumentException("Color and fabric and length cannot be empty");
-                    }
-                    
-                    
-                    LululemonJacket newLululemonJacket = new LululemonJacket(color, fabric, length);
-                    newLululemonJacket.setAvailabilityStatus(available);
-                    myLululemonJacketCloset.addLululemonJacket(newLululemonJacket);
-                    
-                    refreshLululemonJacketsPanel();
-                    
-                    // Show success message with Lululemon Jacket icon
-                    JLabel successLabel = new JLabel("Lululemon Jacket added successfully!", lululemonJacketIcon, JLabel.CENTER);
-                    successLabel.setFont(new Font("Arial", Font.BOLD, 14));
-                    JOptionPane.showMessageDialog(
-                            MyLululemonJacketClosetGUI.this,
-                            successLabel,
-                            "Success",
-                            JOptionPane.PLAIN_MESSAGE);
-                            
-                } catch (IllegalArgumentException ex) {
-                    JOptionPane.showMessageDialog(
-                            MyLululemonJacketClosetGUI.this,
-                            ex.getMessage(),
-                            "Input Error",
-                            JOptionPane.ERROR_MESSAGE);
-                }
+                processAddJacketInput(inputPanel);
             }
+        }
+        
+        // MODIFIES: myLululemonJacketCloset
+        // EFFECTS: Processes input from the add jacket dialog and adds a new jacket if valid
+        private void processAddJacketInput(JPanel inputPanel) {
+            try {
+                JTextField colorField = (JTextField) inputPanel.getClientProperty("colorField");
+                JTextField fabricField = (JTextField) inputPanel.getClientProperty("fabricField");
+                JTextField lengthField = (JTextField) inputPanel.getClientProperty("lengthField");
+                JCheckBox availableCheckBox = (JCheckBox) inputPanel.getClientProperty("availableCheckBox");
+                
+                String color = colorField.getText().trim();
+                String fabric = fabricField.getText().trim();
+                String length = lengthField.getText().trim();
+                boolean available = availableCheckBox.isSelected();
+                
+                validateJacketInput(color, fabric, length);
+                addNewJacket(color, fabric, length, available);
+                
+            } catch (IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(
+                        MyLululemonJacketClosetGUI.this,
+                        ex.getMessage(),
+                        "Input Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        
+        // EFFECTS: Validates the jacket input fields
+        private void validateJacketInput(String color, String fabric, String length) {
+            if (color.isEmpty() || fabric.isEmpty() || length.isEmpty()) {
+                throw new IllegalArgumentException("Color and fabric and length cannot be empty");
+            }
+        }
+        
+        // MODIFIES: myLululemonJacketCloset
+        // EFFECTS: Creates and adds a new jacket to the closet
+        private void addNewJacket(String color, String fabric, String length, boolean available) {
+            LululemonJacket newLululemonJacket = new LululemonJacket(color, fabric, length);
+            newLululemonJacket.setAvailabilityStatus(available);
+            myLululemonJacketCloset.addLululemonJacket(newLululemonJacket);
+            
+            refreshLululemonJacketsPanel();
+            showSuccessMessage();
+        }
+        
+        // EFFECTS: Shows a success message after adding a jacket
+        private void showSuccessMessage() {
+            JLabel successLabel = new JLabel("Lululemon Jacket added successfully!", 
+                                           lululemonJacketIcon, JLabel.CENTER);
+            successLabel.setFont(new Font("Arial", Font.BOLD, 14));
+            JOptionPane.showMessageDialog(
+                    MyLululemonJacketClosetGUI.this,
+                    successLabel,
+                    "Success",
+                    JOptionPane.PLAIN_MESSAGE);
         }
     }
     
@@ -347,76 +446,126 @@ public class MyLululemonJacketClosetGUI extends JFrame {
      * ActionListener for the View Available Lululemon Jackets button.
      */
     private class ViewAvailableLululemonJacketsListener implements ActionListener {
+        private JDialog dialog;
+        private JPanel availableLululemonJacketsPanel;
+        private List<LululemonJacket> availableLululemonJackets;
+        
         @Override
         public void actionPerformed(ActionEvent e) {
-            JDialog dialog = new JDialog(MyLululemonJacketClosetGUI.this, "Available Lululemon Jackets", true);
+            createDialogAndPanel();
+            populateAvailableJacketsPanel();
+            addDialogComponents();
+            showDialog();
+        }
+        
+        // MODIFIES: this
+        // EFFECTS: Creates the dialog and panel for displaying available jackets
+        private void createDialogAndPanel() {
+            dialog = new JDialog(MyLululemonJacketClosetGUI.this, "Available Lululemon Jackets", true);
             dialog.setLayout(new BorderLayout());
             
-            JPanel availableLululemonJacketsPanel = new JPanel();
+            availableLululemonJacketsPanel = new JPanel();
             availableLululemonJacketsPanel.setLayout(new BoxLayout(availableLululemonJacketsPanel, BoxLayout.Y_AXIS));
             
-            // Get all Lululemon Jackets and filter them in the UI class
+            // Get available jackets
             List<LululemonJacket> allLululemonJackets = myLululemonJacketCloset.getLululemonJackets();
-            List<LululemonJacket> availableLululemonJackets = new ArrayList<>();
-            
-            // Filter Lululemon Jackets that are available to wear
-            for (LululemonJacket lululemonJacket : allLululemonJackets) {
+            availableLululemonJackets = filterAvailableJackets(allLululemonJackets);
+        }
+        
+        // EFFECTS: Filters out available jackets from all jackets
+        private List<LululemonJacket> filterAvailableJackets(List<LululemonJacket> allJackets) {
+            List<LululemonJacket> available = new ArrayList<>();
+            for (LululemonJacket lululemonJacket : allJackets) {
                 if (lululemonJacket.getAvailabilityStatus()) {
-                    availableLululemonJackets.add(lululemonJacket);
+                    available.add(lululemonJacket);
                 }
             }
-            
+            return available;
+        }
+        
+        // MODIFIES: availableLululemonJacketsPanel
+        // EFFECTS: Populates the panel with available jackets or an empty message
+        private void populateAvailableJacketsPanel() {
             if (availableLululemonJackets.isEmpty()) {
-                JLabel emptyLabel = new JLabel("No Lululemon Jackets Available to Wear", JLabel.CENTER);
-                emptyLabel.setFont(new Font("Arial", Font.ITALIC, 14));
-                availableLululemonJacketsPanel.add(emptyLabel);
+                addEmptyAvailableMessage();
             } else {
-                // Add header row
-                JPanel headerPanel = new JPanel(new GridLayout(1, 4));
-                headerPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
-                
-                JLabel colorHeader = new JLabel("Color");
-                JLabel fabricHeader = new JLabel("Fabric");
-                JLabel lengthHeader = new JLabel("Length");
-                JLabel availabilityStatusHeader = new JLabel("Availability Status");
-                
-                colorHeader.setFont(new Font("Arial", Font.BOLD, 14));
-                fabricHeader.setFont(new Font("Arial", Font.BOLD, 14));
-                lengthHeader.setFont(new Font("Arial", Font.BOLD, 14));
-                availabilityStatusHeader.setFont(new Font("Arial", Font.BOLD, 14));
-                
-                headerPanel.add(colorHeader);
-                headerPanel.add(fabricHeader);
-                headerPanel.add(lengthHeader);
-                headerPanel.add(availabilityStatusHeader);
-                
-                availableLululemonJacketsPanel.add(headerPanel);
-                availableLululemonJacketsPanel.add(new JSeparator(JSeparator.HORIZONTAL));
-                
-                // Add each available lululemon jacket
-                for (LululemonJacket lululemonJacket : availableLululemonJackets) {
-                    availableLululemonJacketsPanel.add(createLululemonJacketPanel(lululemonJacket));
-                    
-                    // Add a subtle separator between Lululemon Jackets
-                    if (availableLululemonJackets.indexOf(lululemonJacket) < availableLululemonJackets.size() - 1) {
-                        JSeparator lululemonJacketSeparator = new JSeparator(JSeparator.HORIZONTAL);
-                        lululemonJacketSeparator.setPreferredSize(new Dimension(availableLululemonJacketsPanel.getWidth(), 1));
-                        lululemonJacketSeparator.setForeground(new Color(230, 230, 230));
-                        availableLululemonJacketsPanel.add(lululemonJacketSeparator);
-                    }
-                }
-                
-                // Add a summary at the bottom
-                JPanel summaryPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-                JLabel totalLabel = new JLabel("Total Available Lululemon Jackets: " + availableLululemonJackets.size());
-                totalLabel.setFont(new Font("Arial", Font.BOLD, 12));
-                summaryPanel.add(totalLabel);
-                summaryPanel.setBorder(BorderFactory.createEmptyBorder(10, 5, 5, 5));
-                
-                availableLululemonJacketsPanel.add(new JSeparator(JSeparator.HORIZONTAL));
-                availableLululemonJacketsPanel.add(summaryPanel);
+                addHeaderRow();
+                addAvailableJackets();
+                addSummaryRow();
             }
+        }
+        
+        // MODIFIES: availableLululemonJacketsPanel
+        // EFFECTS: Adds a message when no jackets are available
+        private void addEmptyAvailableMessage() {
+            JLabel emptyLabel = new JLabel("No Lululemon Jackets Available to Wear", JLabel.CENTER);
+            emptyLabel.setFont(new Font("Arial", Font.ITALIC, 14));
+            availableLululemonJacketsPanel.add(emptyLabel);
+        }
+        
+        // MODIFIES: availableLululemonJacketsPanel
+        // EFFECTS: Adds a header row to the available jackets panel
+        private void addHeaderRow() {
+            JPanel headerPanel = new JPanel(new GridLayout(1, 4));
+            headerPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
             
+            JLabel colorHeader = new JLabel("Color");
+            JLabel fabricHeader = new JLabel("Fabric");
+            JLabel lengthHeader = new JLabel("Length");
+            JLabel availabilityStatusHeader = new JLabel("Availability Status");
+            
+            colorHeader.setFont(new Font("Arial", Font.BOLD, 14));
+            fabricHeader.setFont(new Font("Arial", Font.BOLD, 14));
+            lengthHeader.setFont(new Font("Arial", Font.BOLD, 14));
+            availabilityStatusHeader.setFont(new Font("Arial", Font.BOLD, 14));
+            
+            headerPanel.add(colorHeader);
+            headerPanel.add(fabricHeader);
+            headerPanel.add(lengthHeader);
+            headerPanel.add(availabilityStatusHeader);
+            
+            availableLululemonJacketsPanel.add(headerPanel);
+            availableLululemonJacketsPanel.add(new JSeparator(JSeparator.HORIZONTAL));
+        }
+        
+        // MODIFIES: availableLululemonJacketsPanel
+        // EFFECTS: Adds all available jackets to the panel
+        private void addAvailableJackets() {
+            for (LululemonJacket lululemonJacket : availableLululemonJackets) {
+                availableLululemonJacketsPanel.add(createLululemonJacketPanel(lululemonJacket));
+                
+                // Add a subtle separator between Lululemon Jackets
+                if (availableLululemonJackets.indexOf(lululemonJacket) < availableLululemonJackets.size() - 1) {
+                    addJacketSeparator();
+                }
+            }
+        }
+        
+        // MODIFIES: availableLululemonJacketsPanel
+        // EFFECTS: Adds a separator between jacket entries
+        private void addJacketSeparator() {
+            JSeparator lululemonJacketSeparator = new JSeparator(JSeparator.HORIZONTAL);
+            lululemonJacketSeparator.setPreferredSize(new Dimension(availableLululemonJacketsPanel.getWidth(), 1));
+            lululemonJacketSeparator.setForeground(new Color(230, 230, 230));
+            availableLululemonJacketsPanel.add(lululemonJacketSeparator);
+        }
+        
+        // MODIFIES: availableLululemonJacketsPanel
+        // EFFECTS: Adds a summary row to the bottom of the panel
+        private void addSummaryRow() {
+            JPanel summaryPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+            JLabel totalLabel = new JLabel("Total Available Lululemon Jackets: " + availableLululemonJackets.size());
+            totalLabel.setFont(new Font("Arial", Font.BOLD, 12));
+            summaryPanel.add(totalLabel);
+            summaryPanel.setBorder(BorderFactory.createEmptyBorder(10, 5, 5, 5));
+            
+            availableLululemonJacketsPanel.add(new JSeparator(JSeparator.HORIZONTAL));
+            availableLululemonJacketsPanel.add(summaryPanel);
+        }
+        
+        // MODIFIES: dialog
+        // EFFECTS: Adds components to the dialog
+        private void addDialogComponents() {
             JScrollPane scrollPane = new JScrollPane(availableLululemonJacketsPanel);
             scrollPane.setPreferredSize(new Dimension(500, 400));
             
@@ -428,7 +577,10 @@ public class MyLululemonJacketClosetGUI extends JFrame {
             
             dialog.add(scrollPane, BorderLayout.CENTER);
             dialog.add(buttonPanel, BorderLayout.SOUTH);
-            
+        }
+        
+        // EFFECTS: Shows the dialog
+        private void showDialog() {
             dialog.pack();
             dialog.setLocationRelativeTo(MyLululemonJacketClosetGUI.this);
             dialog.setVisible(true);
