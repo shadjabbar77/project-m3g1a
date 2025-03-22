@@ -11,11 +11,9 @@ import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 import java.util.List;
 import java.util.ArrayList;
 import java.awt.image.BufferedImage;
@@ -31,7 +29,7 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     private JButton addLululemonJacketButton;
     private JButton viewAvailableLululemonJacketsButton;
     private ImageIcon lululemonJacketIcon;
-    private static final String dataFile = "./data/myLululemonJacketCloset.dat";
+    private static final String dataFile = "./data/myLululemonJacketCloset.json";
 
     /**
      * Constructs a new MyLululemonJacketClosetGUI.
@@ -302,10 +300,11 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: Loads closet data from file
     private void loadData() {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(dataFile))) {
-            myLululemonJacketCloset = (MyLululemonJacketCloset) ois.readObject();
+        try {
+            JsonReader reader = new JsonReader(dataFile);
+            myLululemonJacketCloset = reader.read();
             JOptionPane.showMessageDialog(this, "Data loaded successfully!");
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (IOException e) {
             JOptionPane.showMessageDialog(
                     this,
                     "Error loading data: " + e.getMessage(),
@@ -322,10 +321,11 @@ public class MyLululemonJacketClosetGUI extends JFrame {
                 directory.mkdirs();
             }
             
-            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(dataFile))) {
-                oos.writeObject(myLululemonJacketCloset);
-                JOptionPane.showMessageDialog(this, "Data saved successfully!");
-            }
+            JsonWriter writer = new JsonWriter(dataFile);
+            writer.open();
+            writer.write(myLululemonJacketCloset);
+            writer.close();
+            JOptionPane.showMessageDialog(this, "Data saved successfully!");
         } catch (IOException e) {
             JOptionPane.showMessageDialog(
                     this,
