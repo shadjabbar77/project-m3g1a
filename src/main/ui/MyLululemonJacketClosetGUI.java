@@ -23,6 +23,7 @@ import java.awt.image.BufferedImage;
 /**
  * Represents the main GUI for the My Lululemon Jacket Closet application.
  * Allows users to add Lululemon Jackets to a closet and view available Lululemon Jackets.
+ * GUI implementation code structure credit from model Pet and Shelter GUI: https://claude.ai/chat/eaa76e5c-6a03-4578-ae5e-ebc929bc3521
  */
 public class MyLululemonJacketClosetGUI extends JFrame {
     private MyLululemonJacketCloset myLululemonJacketCloset;
