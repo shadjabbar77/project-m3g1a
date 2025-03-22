@@ -23,6 +23,7 @@ import java.awt.image.BufferedImage;
  * Allows users to add Lululemon Jackets to a closet and view available Lululemon Jackets.
  * GUI implementation code structure credit from model Pet and Shelter GUI: https://claude.ai/chat/eaa76e5c-6a03-4578-ae5e-ebc929bc3521
  * GUI conversion of Java's built-in serialization to JSON-based persistence code credit: https://claude.ai/chat/53e59768-ba8b-4212-ae24-957c87ec1eea
+ * createDefaultIcon method code credit: https://claude.ai/chat/33662c7d-7730-4231-9ea7-0c6910c7a8f3
  */
 public class MyLululemonJacketClosetGUI extends JFrame {
     private MyLululemonJacketCloset myLululemonJacketCloset;
