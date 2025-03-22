@@ -84,17 +84,154 @@ public class MyLululemonJacketClosetGUI extends JFrame {
             createDefaultIcon();
         }
     }
-    
+
     // MODIFIES: lululemonJacketIcon
-    // EFFECTS: Creates a simple default icon when image loading fails
-    private void createDefaultIcon() {
-        BufferedImage defaultImg = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2d = defaultImg.createGraphics();
-        g2d.setColor(Color.BLUE);
-        g2d.fillOval(0, 0, 16, 16);
-        g2d.dispose();
-        lululemonJacketIcon = new ImageIcon(defaultImg);
-    }
+// EFFECTS: Creates a detailed pink jacket icon when image loading fails
+private void createDefaultIcon() {
+    BufferedImage defaultImg = createImageCanvas();
+    Graphics2D g2d = createGraphicsContext(defaultImg);
+    Color[] jacketColors = defineJacketColors();
+    
+    drawJacketComponents(g2d, jacketColors);
+    addJacketDetails(g2d, jacketColors);
+    
+    g2d.dispose();
+    createIconFromImage(defaultImg);
+}
+
+// EFFECTS: Creates and returns a blank image canvas
+private BufferedImage createImageCanvas() {
+    return new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+}
+
+// EFFECTS: Creates and returns a configured graphics context
+private Graphics2D createGraphicsContext(BufferedImage image) {
+    Graphics2D g2d = image.createGraphics();
+    setupRenderingHints(g2d);
+    return g2d;
+}
+
+// EFFECTS: Sets up rendering hints for better graphics quality
+private void setupRenderingHints(Graphics2D g2d) {
+    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    g2d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+}
+
+// EFFECTS: Defines and returns an array of colors for the jacket
+private Color[] defineJacketColors() {
+    Color pinkButton = new Color(255, 105, 180); // Main color
+    Color pinkShade = new Color(219, 90, 154);   // Darker shade
+    Color pinkHighlight = new Color(255, 150, 200); // Lighter shade
+    
+    return new Color[]{pinkButton, pinkShade, pinkHighlight};
+}
+
+// EFFECTS: Draws all main jacket components
+private void drawJacketComponents(Graphics2D g2d, Color[] colors) {
+    drawJacketTorso(g2d, colors[0]);
+    drawLeftSleeve(g2d, colors[0]);
+    drawRightSleeve(g2d, colors[0]);
+    drawJacketCollar(g2d, colors[1]);
+}
+
+// EFFECTS: Draws the main torso of the jacket
+private void drawJacketTorso(Graphics2D g2d, Color mainColor) {
+    g2d.setColor(mainColor);
+    
+    int[] torsoX = {20, 32, 44, 44, 40, 32, 24, 20};
+    int[] torsoY = {18, 12, 18, 50, 54, 50, 54, 50};
+    g2d.fillPolygon(torsoX, torsoY, torsoX.length);
+}
+
+// EFFECTS: Draws the left sleeve of the jacket
+private void drawLeftSleeve(Graphics2D g2d, Color mainColor) {
+    g2d.setColor(mainColor);
+    
+    int[] leftSleeveX = {20, 8, 4, 14, 20};
+    int[] leftSleeveY = {18, 22, 34, 38, 32};
+    g2d.fillPolygon(leftSleeveX, leftSleeveY, leftSleeveX.length);
+}
+
+// EFFECTS: Draws the right sleeve of the jacket
+private void drawRightSleeve(Graphics2D g2d, Color mainColor) {
+    g2d.setColor(mainColor);
+    
+    int[] rightSleeveX = {44, 56, 60, 50, 44};
+    int[] rightSleeveY = {18, 22, 34, 38, 32};
+    g2d.fillPolygon(rightSleeveX, rightSleeveY, rightSleeveX.length);
+}
+
+// EFFECTS: Draws the collar of the jacket
+private void drawJacketCollar(Graphics2D g2d, Color shadeColor) {
+    g2d.setColor(shadeColor);
+    
+    int[] collarX = {20, 32, 44, 36, 32, 28};
+    int[] collarY = {18, 12, 18, 22, 20, 22};
+    g2d.fillPolygon(collarX, collarY, collarX.length);
+}
+
+// EFFECTS: Adds all detailed elements to the jacket
+private void addJacketDetails(Graphics2D g2d, Color[] colors) {
+    addZipperLine(g2d);
+    addZipperPull(g2d);
+    addLeftSleeveHighlight(g2d, colors[2]);
+    addRightSleeveHighlight(g2d, colors[2]);
+    addLeftPocket(g2d, colors[1]);
+    addRightPocket(g2d, colors[1]);
+    addLogo(g2d);
+}
+
+// EFFECTS: Adds the zipper line to the jacket
+private void addZipperLine(Graphics2D g2d) {
+    g2d.setColor(Color.WHITE);
+    g2d.setStroke(new BasicStroke(1.5f));
+    g2d.drawLine(32, 20, 32, 50);
+}
+
+// EFFECTS: Adds the zipper pull to the jacket
+private void addZipperPull(Graphics2D g2d) {
+    g2d.setColor(Color.WHITE);
+    g2d.fillOval(31, 47, 2, 2);
+}
+
+// EFFECTS: Adds highlight detail to left sleeve
+private void addLeftSleeveHighlight(Graphics2D g2d, Color highlightColor) {
+    g2d.setColor(highlightColor);
+    g2d.setStroke(new BasicStroke(1.0f));
+    g2d.drawLine(14, 25, 19, 28);
+}
+
+// EFFECTS: Adds highlight detail to right sleeve
+private void addRightSleeveHighlight(Graphics2D g2d, Color highlightColor) {
+    g2d.setColor(highlightColor);
+    g2d.setStroke(new BasicStroke(1.0f));
+    g2d.drawLine(50, 25, 45, 28);
+}
+
+// EFFECTS: Adds left pocket to the jacket
+private void addLeftPocket(Graphics2D g2d, Color shadeColor) {
+    g2d.setColor(shadeColor);
+    g2d.drawRect(24, 35, 6, 7);
+}
+
+// EFFECTS: Adds right pocket to the jacket
+private void addRightPocket(Graphics2D g2d, Color shadeColor) {
+    g2d.setColor(shadeColor);
+    g2d.drawRect(34, 35, 6, 7);
+}
+
+// EFFECTS: Adds a logo to the jacket
+private void addLogo(Graphics2D g2d) {
+    g2d.setColor(Color.WHITE);
+    g2d.fillOval(30, 25, 4, 4);
+}
+
+// EFFECTS: Creates an ImageIcon from the BufferedImage
+private void createIconFromImage(BufferedImage image) {
+    lululemonJacketIcon = new ImageIcon(image);
+}
+
+
     
     // MODIFIES: this
     // EFFECTS: Adds the header label to the frame
