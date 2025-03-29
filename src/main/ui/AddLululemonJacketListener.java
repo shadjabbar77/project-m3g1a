@@ -15,7 +15,7 @@ import model.MyLululemonJacketCloset;
 // Carries out enabling and disabling the addLululemonJacketButton. 
 // Implements ActionListener for the addLululemonJacketButton.
 // Implements DocumentListener for the inputted texts' field validation.
-class AddLululemonJacketListener implements ActionListener, DocumentListener {
+public class AddLululemonJacketListener implements ActionListener, DocumentListener {
     private boolean alreadyEnabled = false;
     private JButton addLululemonJacketButton;
     private JTextField jacketColor;
@@ -62,19 +62,11 @@ class AddLululemonJacketListener implements ActionListener, DocumentListener {
         String length = jacketLength.getText();
         boolean available = availabilityCheckbox.isSelected();
 
-        if (color.equals("")) {
-            Toolkit.getDefaultToolkit().beep();
-            jacketColor.requestFocusInWindow();
-            jacketColor.selectAll();
+        if (!validateColorInput(color)) {
             return;
         }
 
-        int index = list.getSelectedIndex(); 
-        if (index == -1) { 
-            index = 0;
-        } else {           
-            index++;
-        }
+        int index = getInsertionIndex();
 
         LululemonJacket lululemonJacket = new LululemonJacket(color, fabric, length);
         if (!available) {
@@ -83,20 +75,80 @@ class AddLululemonJacketListener implements ActionListener, DocumentListener {
 
         myLululemonJacketCloset.addLululemonJacket(lululemonJacket);
 
-       DefaultListModel<LululemonJacket> emptyModel = new DefaultListModel<>();
+        resetListModel();
+
+        clearInputTextFields();
+
+        selectLululemonJacketInList(index);
+
+    }
+
+    /*
+     * EFFECTS: if the color inputted by the user is empty, produces a beep sound and focuses on the color field,
+     * if color is not empty, returns true,
+     * returns false otherwise
+     */
+    private boolean validateColorInput(String color) {
+        if (color.equals("")) {
+            Toolkit.getDefaultToolkit().beep();
+            jacketColor.requestFocusInWindow();
+            jacketColor.selectAll();
+            return false;
+        }
+        return true;
+    }
+   
+
+    /*
+     * REQUIRES: list is instantiated 
+     * EFFECTS: computes the index for adding a new jacket, respectively, in the list based on current selection, 
+     * returns the index to use for the addition of the new jacket 
+     */
+    private int getInsertionIndex() {
+        int index = list.getSelectedIndex(); 
+        if (index == -1) { 
+            index = 0;
+        } else {           
+            index++;
+        }
+        return index;
+    }
+
+    /*
+     * REQUIRES: list is instantiated 
+     * MODIFIES: list (replaces list's model)
+     * EFFECTS: replaces the current list model with a new empty DefaultListModel
+     */
+    private void resetListModel() {
+        DefaultListModel<LululemonJacket> emptyModel = new DefaultListModel<>();
         list.setModel(emptyModel);
-        
+    }
+
+    /*
+     * REQUIRES: jacketColor, jacketFabric, jacketLength text fields are initialized
+     * MODIFIES: jacketColor, jacketFabric, jacketLength text fields are initialized and their focus
+     * EFFECTS: sets focus to each text field starting from the color to then fabric and lastly to length, 
+     * also clears the content of all jacket input text fields 
+     */
+    private void clearInputTextFields() {
         jacketColor.requestFocusInWindow();
         jacketColor.setText("");
         jacketFabric.requestFocusInWindow();
         jacketFabric.setText("");
         jacketLength.requestFocusInWindow();
         jacketLength.setText("");
-
-       
+    }
+        
+    /*
+     * REQUIRES: list is instantiated, index is a valid integer (within list's bounds of size)
+     * MODIFIES: list (list's selection state and visibility)
+     * EFFECTS: selects the jacket at the selected index and ensure's it is visible in the viewport
+     */
+    private void selectLululemonJacketInList(int index) {
         list.setSelectedIndex(index);
         list.ensureIndexIsVisible(index);
     }
+     
 
 
     /*
