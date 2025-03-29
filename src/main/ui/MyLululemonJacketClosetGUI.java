@@ -15,6 +15,7 @@ import java.awt.*;
  */
 public class MyLululemonJacketClosetGUI extends JFrame {
     public static final int mainFrameIndex = 0; // TODO: CHECK PROPER NAMING CONVENTIONS
+    private static final String JSON_STORE = "./data/mylululemonjacketcloset.json";
 
     public static final int WIDTH = 600;
     public static final int HEIGHT = 400;
@@ -31,29 +32,57 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     private JButton saveButton;
     private JButton loadButton;
     private JButton viewLululemonJacketsButton;
-    private static final String JSON_STORE = "./data/mylululemonjacketcloset.json";
 
     // MODIFIES: this
-    // EFFECTS: creates MyLululemonJacketClosetGUI
+    // EFFECTS: creates MyLululemonJacketClosetGUI with title and all components initialized // TODO: 
     private MyLululemonJacketClosetGUI() {
         super("My Lululemon Jacket Closet Management");
+        initializeFrame();
+        initializeDataStructures();
+        JScrollPane listScrollPane = initializeListComponents();
+        initializeTextFields();
+        setupButtons();
+        setupActionListeners();;
+        setupLayout(listScrollPane);
+        setupImagePanel();
+        finalizeFrame();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: instantiates the frame with size and close operation
+    private void initializeFrame() {
         setSize(WIDTH, HEIGHT);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+    }
 
+    // MODIFIES: this
+    // EFFECTS: instantiates the data structures and file handlers
+    private void initializeDataStructures() {
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
-
         myLululemonJacketCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
+    }
 
+     // MODIFIES: this
+    // EFFECTS: instantiates the list and scroll pane components and,
+    // returns the instantiated JScrollPane for the list 
+    private JScrollPane initializeListComponents() {
         DefaultListModel<LululemonJacket> listModel = new DefaultListModel<>();
         list = new JList<>(listModel);
 
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         list.setSelectedIndex(0);
-        // list.addListSelectionListener(this);
+       
         list.setVisibleRowCount(5);
         JScrollPane listScrollPane = new JScrollPane(list);
         listScrollPane.setPreferredSize(new Dimension(200, 300));
+
+        return listScrollPane;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: instantiates text fields and checkbox for jacket properties
+    private void initializeTextFields() {
 
         jacketColor = new JTextField(12);
         jacketFabric = new JTextField(12);
@@ -63,20 +92,22 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         jacketColor.setMaximumSize(new Dimension(110, 50));
         jacketFabric.setMaximumSize(new Dimension(110, 50));
         jacketLength.setMaximumSize(new Dimension(110, 50));
+    }
 
-        setupButtons();
-        setupActionListeners();
-        setupLayout(listScrollPane);
-
+    // MODIFIES: this
+    // EFFECTS: sets up image panel in the east region of content pane 
+    private void setupImagePanel() {
         ClosetImagePanelGUI closetImagePanelGUI = new ClosetImagePanelGUI("src/main/images/jacket.jpeg");
         getContentPane().add(closetImagePanelGUI, BorderLayout.EAST);
-        setLocationRelativeTo(null);
-
         ((JComponent) closetImagePanelGUI).setPreferredSize(new Dimension(400, 600));
+    }
+
+    // MODIFIES: this
+    // EFFECTS: finalizes frame setup by centering, packing and making visible
+    private void finalizeFrame() {
+        setLocationRelativeTo(null);
         pack();
-
         setVisible(true);
-
     }
 
     // MODIFIES: this
@@ -87,15 +118,6 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         saveButton = new JButton("Save Data To File");
         loadButton = new JButton("Load Data From File");
         viewLululemonJacketsButton = new JButton("View Lululemon Jackets");
-
-        // addLululemonJacketButton.setActionCommand("Add Lululemon Jacket");
-        // viewAvailableLululemonJacketsButton.setActionCommand("View Available
-        // Lululemon Jackets Listener");
-        // viewLululemonJacketsButton.setActionCommand("View Lululemon Jackets
-        // Listener");
-
-        // saveButton.setActionCommand("Save Data To File");
-        // loadButton.setActionCommand("Load Data From File");
 
     }
 
