@@ -10,39 +10,57 @@ import model.MyLululemonJacketCloset;
 
 // Represents a ViewLululemonJacketsListener class which implements ActionListener that displays all of the Lululemon jackets within the closet when ViewLululemonJacketsButton is pressed, , and 
 public class ViewLululemonJacketsListener implements ActionListener {
-    
+    private JList<LululemonJacket> list;
+    private MyLululemonJacketCloset myLululemonJacketCloset;
+
     public ViewLululemonJacketsListener(
      JList<LululemonJacket> list,
      MyLululemonJacketCloset myLululemonJacketCloset)
       {
-        // stub
+        this.list = list;
+        this.myLululemonJacketCloset = myLululemonJacketCloset;
     }
 
     // REQUIRES: e represents an ActionEvent initiated by a GUI component
     // MODIFIES: list, list model
     // EFFECTS: updates the Jlist to display all lululemon jackets in the closet 
     public void actionPerformed(ActionEvent e) {
-         // stub
+        clearAndSetModelToCurrentLululemonJackets();
+        selectFirstJacketIfOneIsContainedWithinCloset();
+        refreshListDisplay();
     }
+
 
     // REQUIRES: list to be instantiated with a DefaultListModel
     // MODIFIES: list (list's model content)
     // EFFECTS: removes all jackets from list model and sets the model to add all of the current lululemon jackets from the closet 
     private void clearAndSetModelToCurrentLululemonJackets() {
-        // stub
+        DefaultListModel<LululemonJacket> listModel = (DefaultListModel<LululemonJacket>) list.getModel();
+        listModel.clear();
+
+        for (LululemonJacket jacket : myLululemonJacketCloset.getLululemonJackets()) {
+            listModel.addElement(jacket);
+        }
+      
+       list.setModel(listModel);
     }
 
     // REQUIRES: list has been set to contain current lululemon jackets with a DefaultListModel
     // MODIFIES: list (the selection state and viewport position of list)
     // EFFECTS: if list size is 1 or more, selects and displays first jacket in the list
     private void selectFirstJacketIfOneIsContainedWithinCloset() {
-        // stub
+        DefaultListModel<LululemonJacket> listModel = (DefaultListModel<LululemonJacket>) list.getModel();
+        if (listModel.getSize() > 0) {
+            list.setSelectedIndex(0);
+            list.ensureIndexIsVisible(0);
+        }  
     }
 
     // MODIFIES: list (list's visual appearance)
     // EFFECTS: refreshes the list display to reflect any changes made to the model
     private void refreshListDisplay() {
-         // stub
+        list.repaint();
+        list.revalidate();
     }
 
 
