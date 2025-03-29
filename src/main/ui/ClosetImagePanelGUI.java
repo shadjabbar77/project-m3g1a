@@ -8,14 +8,21 @@ import java.awt.*;
 // Represents a custom JPanel that loads and displays an image of a pink jacket from the specified path
 // image from: https://www.vectorstock.com/royalty-free-vector/cartoon-women-jacket-on-white-background-vector-38216184
 public class ClosetImagePanelGUI extends JPanel {
-
+    private ImageIcon jacketImageIcon;
 
 /*
  * EFFECTS: instantiates a new ClosetImagePanelGUI with the specified pink jacket image
  */
-    public ClosetImagePanelGUI(String imagePath) {
-        // stub
-    }
+public ClosetImagePanelGUI(String imagePath) {
+
+    setLayout(new BorderLayout());
+
+    jacketImageIcon = new ImageIcon(imagePath);
+    JLabel imageLabel = new JLabel(jacketImageIcon);
+
+    add(imageLabel, BorderLayout.CENTER);
+
+}
 
 /*
  * REQUIRES: this JPanel is contained within a window component
@@ -23,7 +30,7 @@ public class ClosetImagePanelGUI extends JPanel {
  * EFFECTS: causes the parent window to resize to fit the contents it includes 
  */
 public void packParent() {
-   // stub
+    SwingUtilities.getWindowAncestor(this).pack();
 }
 
 }
