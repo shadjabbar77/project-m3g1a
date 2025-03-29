@@ -1,7 +1,5 @@
 package ui;
 
-import java.awt.event.ActionListener;
-
 import java.awt.event.*;
 import javax.swing.*;
 
@@ -21,7 +19,7 @@ public class ViewLululemonJacketsListener implements ActionListener {
         this.myLululemonJacketCloset = myLululemonJacketCloset;
     }
 
-    // REQUIRES: e represents an ActionEvent initiated by a GUI component
+    // REQUIRES: e is a valid ActionEvent initiated by a GUI component
     // MODIFIES: list, list model
     // EFFECTS: updates the Jlist to display all lululemon jackets in the closet 
     public void actionPerformed(ActionEvent e) {

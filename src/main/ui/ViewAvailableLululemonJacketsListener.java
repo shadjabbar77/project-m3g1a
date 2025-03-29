@@ -21,6 +21,7 @@ public class ViewAvailableLululemonJacketsListener implements ActionListener {
         this.myLululemonJacketCloset = myLululemonJacketCloset;
     }
 
+    // REQUIRES:  e is a valid ActionEvent initiated by a GUI component
     // MODIFIES: list
     // EFFECTS: clears the list model, adds all available jackets from myLululemonJacketCloset,
     // if the list is not empty, selects the first item and refreshes the list display through repaint and revalidate

@@ -49,8 +49,8 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
 
     }
 
-    /*
-     * REQUIRES: e is a valid ActionEvent
+    /*  
+     * REQUIRES: e is a valid ActionEvent initiated by a GUI component
      * MODIFIES: jacketColor, jacketFabric, jacketLength text fields,
      * myLululemonJacketCloset, list
      * EFFECTS: creates a new LululemonJacket with data from user inputted text
