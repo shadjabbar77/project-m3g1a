@@ -28,16 +28,16 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
     /*
      * REQUIRES: jacketColor to be non-null
      * MODIFIES: this
-     * EFFECTS: instantiates a new AddLululemonJacketListener with the given components and model
+     * EFFECTS: instantiates a new AddLululemonJacketListener with the given
+     * components and model
      */
-    public AddLululemonJacketListener(JButton addLululemonJacketButton, 
-    JTextField jacketColor,
-     JTextField jacketFabric,
-     JTextField jacketLength,
-     JCheckBox availabilityCheckbox,
-     JList<LululemonJacket> list,
-     MyLululemonJacketCloset myLululemonJacketCloset)
-     {
+    public AddLululemonJacketListener(JButton addLululemonJacketButton,
+            JTextField jacketColor,
+            JTextField jacketFabric,
+            JTextField jacketLength,
+            JCheckBox availabilityCheckbox,
+            JList<LululemonJacket> list,
+            MyLululemonJacketCloset myLululemonJacketCloset) {
         this.addLululemonJacketButton = addLululemonJacketButton;
         this.jacketColor = jacketColor;
         this.jacketFabric = jacketFabric;
@@ -47,15 +47,16 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
         this.myLululemonJacketCloset = myLululemonJacketCloset;
 
     }
-      
 
-     /*
-      * REQUIRES: e is a valid ActionEvent
-      * MODIFIES: jacketColor, jacketFabric, jacketLength text fields, myLululemonJacketCloset, list
-      * EFFECTS: creates a new LululemonJacket with data from user inputted text fields and then
-      * adds the LululemonJacket to the closet, clears input text fields,
-      * updates the GUI list, and selects the newly added jacket
-      */
+    /*
+     * REQUIRES: e is a valid ActionEvent
+     * MODIFIES: jacketColor, jacketFabric, jacketLength text fields,
+     * myLululemonJacketCloset, list
+     * EFFECTS: creates a new LululemonJacket with data from user inputted text
+     * fields and then
+     * adds the LululemonJacket to the closet, clears input text fields,
+     * updates the GUI list, and selects the newly added jacket
+     */
     public void actionPerformed(ActionEvent e) {
         String color = jacketColor.getText();
         String fabric = jacketFabric.getText();
@@ -84,7 +85,8 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
     }
 
     /*
-     * EFFECTS: if the color inputted by the user is empty, produces a beep sound and focuses on the color field,
+     * EFFECTS: if the color inputted by the user is empty, produces a beep sound
+     * and focuses on the color field,
      * if color is not empty, returns true,
      * returns false otherwise
      */
@@ -97,25 +99,25 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
         }
         return true;
     }
-   
 
     /*
-     * REQUIRES: list is instantiated 
-     * EFFECTS: computes the index for adding a new jacket, respectively, in the list based on current selection, 
-     * returns the index to use for the addition of the new jacket 
+     * REQUIRES: list is instantiated
+     * EFFECTS: computes the index for adding a new jacket, respectively, in the
+     * list based on current selection,
+     * returns the index to use for the addition of the new jacket
      */
     private int getInsertionIndex() {
-        int index = list.getSelectedIndex(); 
-        if (index == -1) { 
+        int index = list.getSelectedIndex();
+        if (index == -1) {
             index = 0;
-        } else {           
+        } else {
             index++;
         }
         return index;
     }
 
     /*
-     * REQUIRES: list is instantiated 
+     * REQUIRES: list is instantiated
      * MODIFIES: list (replaces list's model)
      * EFFECTS: replaces the current list model with a new empty DefaultListModel
      */
@@ -126,9 +128,11 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
 
     /*
      * REQUIRES: jacketColor, jacketFabric, jacketLength text fields are initialized
-     * MODIFIES: jacketColor, jacketFabric, jacketLength text fields are initialized and their focus
-     * EFFECTS: sets focus to each text field starting from the color to then fabric and lastly to length, 
-     * also clears the content of all jacket input text fields 
+     * MODIFIES: jacketColor, jacketFabric, jacketLength text fields are initialized
+     * and their focus
+     * EFFECTS: sets focus to each text field starting from the color to then fabric
+     * and lastly to length,
+     * also clears the content of all jacket input text fields
      */
     private void clearInputTextFields() {
         jacketColor.requestFocusInWindow();
@@ -138,18 +142,18 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
         jacketLength.requestFocusInWindow();
         jacketLength.setText("");
     }
-        
+
     /*
-     * REQUIRES: list is instantiated, index is a valid integer (within list's bounds of size)
+     * REQUIRES: list is instantiated, index is a valid integer (within list's
+     * bounds of size)
      * MODIFIES: list (list's selection state and visibility)
-     * EFFECTS: selects the jacket at the selected index and ensure's it is visible in the viewport
+     * EFFECTS: selects the jacket at the selected index and ensure's it is visible
+     * in the viewport
      */
     private void selectLululemonJacketInList(int index) {
         list.setSelectedIndex(index);
         list.ensureIndexIsVisible(index);
     }
-     
-
 
     /*
      * REQUIRES: e is a valid DocumentEvent
@@ -163,16 +167,18 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
     /*
      * REQUIRES: e is a valid DocumentEvent
      * MODIFIES: addLululemonJacketButton
-     * EFFECTS: calls handleEmptyTextField, if the inputted text field becomes empty, the add button is disabled  
+     * EFFECTS: calls handleEmptyTextField, if the inputted text field becomes
+     * empty, the add button is disabled
      */
     public void removeUpdate(DocumentEvent e) {
         handleEmptyTextField(e);
     }
 
     /*
-     * REQUIRES:  e is a valid DocumentEvent
+     * REQUIRES: e is a valid DocumentEvent
      * MODIFIES: addLululemonJacketButton
-     * EFFECTS: enables the addLululemonJacketButton button if the text field is not empty
+     * EFFECTS: enables the addLululemonJacketButton button if the text field is not
+     * empty
      */
     public void changedUpdate(DocumentEvent e) {
         if (!handleEmptyTextField(e)) {
@@ -191,9 +197,10 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
     }
 
     /*
-     * REQUIRES:  e is a valid DocumentEvent
+     * REQUIRES: e is a valid DocumentEvent
      * MODIFIES: addLululemonJacketButton, alreadyEnabled
-     * EFFECTS: if the text field is empty and returns true, disables the add button,
+     * EFFECTS: if the text field is empty and returns true, disables the add
+     * button,
      * otherwise, returns false
      */
     private boolean handleEmptyTextField(DocumentEvent e) {
