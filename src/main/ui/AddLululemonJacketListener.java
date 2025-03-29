@@ -16,6 +16,14 @@ import model.MyLululemonJacketCloset;
 // Implements ActionListener for the addLululemonJacketButton.
 // Implements DocumentListener for the inputted texts' field validation.
 class AddLululemonJacketListener implements ActionListener, DocumentListener {
+    private boolean alreadyEnabled = false;
+    private JButton addLululemonJacketButton;
+    private JTextField jacketColor;
+    private JTextField jacketFabric;
+    private JTextField jacketLength;
+    private JCheckBox availabilityCheckbox;
+    private JList<LululemonJacket> list;
+    private MyLululemonJacketCloset myLululemonJacketCloset;
 
     /*
      * REQUIRES: jacketColor to be non-null
@@ -30,8 +38,15 @@ class AddLululemonJacketListener implements ActionListener, DocumentListener {
      JList<LululemonJacket> list,
      MyLululemonJacketCloset myLululemonJacketCloset)
      {
-        //stub
-     }
+        this.addLululemonJacketButton = addLululemonJacketButton;
+        this.jacketColor = jacketColor;
+        this.jacketFabric = jacketFabric;
+        this.jacketLength = jacketLength;
+        this.availabilityCheckbox = availabilityCheckbox;
+        this.list = list;
+        this.myLululemonJacketCloset = myLululemonJacketCloset;
+
+    }
       
 
      /*
@@ -42,8 +57,47 @@ class AddLululemonJacketListener implements ActionListener, DocumentListener {
       * updates the GUI list, and selects the newly added jacket
       */
     public void actionPerformed(ActionEvent e) {
-      //stub
+        String color = jacketColor.getText();
+        String fabric = jacketFabric.getText();
+        String length = jacketLength.getText();
+        boolean available = availabilityCheckbox.isSelected();
+
+        if (color.equals("")) {
+            Toolkit.getDefaultToolkit().beep();
+            jacketColor.requestFocusInWindow();
+            jacketColor.selectAll();
+            return;
+        }
+
+        int index = list.getSelectedIndex(); 
+        if (index == -1) { 
+            index = 0;
+        } else {           
+            index++;
+        }
+
+        LululemonJacket lululemonJacket = new LululemonJacket(color, fabric, length);
+        if (!available) {
+            lululemonJacket.setAvailabilityStatus(false);
+        }
+
+        myLululemonJacketCloset.addLululemonJacket(lululemonJacket);
+
+       DefaultListModel<LululemonJacket> emptyModel = new DefaultListModel<>();
+        list.setModel(emptyModel);
+        
+        jacketColor.requestFocusInWindow();
+        jacketColor.setText("");
+        jacketFabric.requestFocusInWindow();
+        jacketFabric.setText("");
+        jacketLength.requestFocusInWindow();
+        jacketLength.setText("");
+
+       
+        list.setSelectedIndex(index);
+        list.ensureIndexIsVisible(index);
     }
+
 
     /*
      * REQUIRES: e is a valid DocumentEvent
@@ -51,7 +105,7 @@ class AddLululemonJacketListener implements ActionListener, DocumentListener {
      * EFFECTS: enables the addLululemonJacketButton button when text is inputted
      */
     public void insertUpdate(DocumentEvent e) {
-        //stub
+        enableButton();
     }
 
     /*
@@ -60,7 +114,7 @@ class AddLululemonJacketListener implements ActionListener, DocumentListener {
      * EFFECTS: calls handleEmptyTextField, if the inputted text field becomes empty, the add button is disabled  
      */
     public void removeUpdate(DocumentEvent e) {
-        //stub
+        handleEmptyTextField(e);
     }
 
     /*
@@ -69,7 +123,9 @@ class AddLululemonJacketListener implements ActionListener, DocumentListener {
      * EFFECTS: enables the addLululemonJacketButton button if the text field is not empty
      */
     public void changedUpdate(DocumentEvent e) {
-        //stub
+        if (!handleEmptyTextField(e)) {
+            enableButton();
+        }
     }
 
     /*
@@ -77,7 +133,9 @@ class AddLululemonJacketListener implements ActionListener, DocumentListener {
      * EFFECTS: enables the addLululemonJacketButton button if not already enabled
      */
     private void enableButton() {
-        //stub
+        if (!alreadyEnabled) {
+            addLululemonJacketButton.setEnabled(true);
+        }
     }
 
     /*
@@ -87,6 +145,11 @@ class AddLululemonJacketListener implements ActionListener, DocumentListener {
      * otherwise, returns false
      */
     private boolean handleEmptyTextField(DocumentEvent e) {
-        //stub
+        if (e.getDocument().getLength() <= 0) {
+            addLululemonJacketButton.setEnabled(false);
+            alreadyEnabled = false;
+            return true;
+        }
+        return false;
     }
 }
