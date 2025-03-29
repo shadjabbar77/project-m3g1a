@@ -38,9 +38,10 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     private SaveJsonListener saveJsonListener;
     private LoadJsonListener loadJsonListener;
     private AddLululemonJacketListener addListener;
-   
+
     // MODIFIES: this
-    // EFFECTS: creates MyLululemonJacketClosetGUI with title and all components initialized // TODO: 
+    // EFFECTS: creates MyLululemonJacketClosetGUI with title and all components
+    // initialized // TODO:
     private MyLululemonJacketClosetGUI() {
         super("My Lululemon Jacket Closet Management");
         initializeFrame();
@@ -48,7 +49,8 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         JScrollPane listScrollPane = initializeListComponents();
         initializeTextFields();
         setupButtons();
-        setupActionListeners();;
+        setupActionListeners();
+        ;
         setupLayout(listScrollPane);
         setupImagePanel();
         finalizeFrame();
@@ -69,16 +71,16 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         myLululemonJacketCloset = new MyLululemonJacketCloset("My Lululemon Jacket Closet");
     }
 
-     // MODIFIES: this
+    // MODIFIES: this
     // EFFECTS: instantiates the list and scroll pane components and,
-    // returns the instantiated JScrollPane for the list 
+    // returns the instantiated JScrollPane for the list
     private JScrollPane initializeListComponents() {
         DefaultListModel<LululemonJacket> listModel = new DefaultListModel<>();
         list = new JList<>(listModel);
 
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         list.setSelectedIndex(0);
-       
+
         list.setVisibleRowCount(5);
         JScrollPane listScrollPane = new JScrollPane(list);
         listScrollPane.setPreferredSize(new Dimension(200, 300));
@@ -101,7 +103,7 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     }
 
     // MODIFIES: this
-    // EFFECTS: sets up image panel in the east region of content pane 
+    // EFFECTS: sets up image panel in the east region of content pane
     private void setupImagePanel() {
         ClosetImagePanelGUI closetImagePanelGUI = new ClosetImagePanelGUI("src/main/images/jacket.jpeg");
         getContentPane().add(closetImagePanelGUI, BorderLayout.EAST);
@@ -137,25 +139,25 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         setupTextFieldActionListeners();
     }
 
-   // REQUIRES: all GUI components have been initialized
+    // REQUIRES: all GUI components have been initialized
     // MODIFIES: this
     // EFFECTS: creates all listener objects
     private void createListeners() {
         addLululemonJacketListener = new AddLululemonJacketListener(addLululemonJacketButton,
-        jacketColor, jacketFabric, jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
+                jacketColor, jacketFabric, jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
 
-viewAvailableLululemonJacketsListener = new ViewAvailableLululemonJacketsListener(
-        list, myLululemonJacketCloset);
+        viewAvailableLululemonJacketsListener = new ViewAvailableLululemonJacketsListener(
+                list, myLululemonJacketCloset);
 
         viewLululemonJacketsListener = new ViewLululemonJacketsListener(list,
-        myLululemonJacketCloset);
+                myLululemonJacketCloset);
 
-saveJsonListener = new SaveJsonListener(myLululemonJacketCloset, jsonWriter);
-loadJsonListener = new LoadJsonListener(myLululemonJacketCloset, jsonReader, list);
+        saveJsonListener = new SaveJsonListener(myLululemonJacketCloset, jsonWriter);
+        loadJsonListener = new LoadJsonListener(myLululemonJacketCloset, jsonReader, list);
 
-addListener = new AddLululemonJacketListener(addLululemonJacketButton, jacketColor,
-jacketFabric,
-jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
+        addListener = new AddLululemonJacketListener(addLululemonJacketButton, jacketColor,
+                jacketFabric,
+                jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
 
     }
 
@@ -207,7 +209,6 @@ jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
         jacketLength.addActionListener(viewAvailableLululemonJacketsListener);
     }
 
-
     // REQUIRES: all GUI components have been initialized
     // MODIFIES: this
     // EFFECTS: sets up view available jackets action listeners for text fields
@@ -218,13 +219,33 @@ jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
     }
 
     // MODIFIES: this
-    // EFFECTS: sets up the layout of the GUI components
-    private void setupLayout(JScrollPane listScrollPane) {
-        // Create a panel that uses BoxLayout.
-        JPanel buttonPane = new JPanel();
-        buttonPane.setLayout(new BoxLayout(buttonPane,
-                BoxLayout.LINE_AXIS));
+    // EFFECTS: sets up the layout of the GUI components 
+    private void setupLayout(JScrollPane listScrollPane) { 
+        JPanel buttonPane = createButtonPane();
+        JPanel viewButtonPane = createViewButtonPane();
+        addComponentsToMainFrame(listScrollPane, buttonPane, viewButtonPane);
+    }
 
+    // MODIFIES: this
+    // EFFECTS: instantiates the button panel for input fields and the addLululemonJacketsButton 
+    private JPanel createButtonPane() { 
+        JPanel buttonPane = new JPanel();
+        configureButtonPaneLayout(buttonPane);
+        addComponentsToButtonPane(buttonPane);
+        buttonPane.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        return buttonPane;
+    }
+
+    // MODIFIES: buttonPane
+    // EFFECTS: sets the layout manager for the button panel  
+    private void configureButtonPaneLayout(JPanel buttonPane) { 
+        buttonPane.setLayout(new BoxLayout(buttonPane,
+        BoxLayout.LINE_AXIS));
+    }
+
+    // MODIFIES: buttonPane
+    // EFFECTS: adds all components to the button panel
+    private void addComponentsToButtonPane(JPanel buttonPane) { 
         buttonPane.add(Box.createHorizontalStrut(5));
         buttonPane.add(new JSeparator(SwingConstants.VERTICAL));
         buttonPane.add(Box.createHorizontalStrut(5));
@@ -233,18 +254,38 @@ jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
         buttonPane.add(jacketLength);
         buttonPane.add(availabilityCheckbox);
         buttonPane.add(addLululemonJacketButton);
-        buttonPane.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+    }
 
+    // MODIFIES: this
+    // EFFECTS: creates and configures the view button panel
+    private JPanel createViewButtonPane() { 
         JPanel viewButtonPane = new JPanel();
+        configureViewButtonPaneLayout(viewButtonPane);
+        addComponentsToViewButtonPane(viewButtonPane);
+        viewButtonPane.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        return viewButtonPane;
+    }
+
+    // MODIFIES: viewButtonPane
+    // EFFECTS: sets the layout manager for the view button panel
+    private void configureViewButtonPaneLayout(JPanel viewButtonPane) { 
         viewButtonPane.setLayout(new BoxLayout(viewButtonPane, BoxLayout.LINE_AXIS));
+    }
+
+    // MODIFIES: viewButtonPane
+    // EFFECTS: adds all the components to the view button panel 
+    private void addComponentsToViewButtonPane(JPanel viewButtonPane) { 
         viewButtonPane.add(viewAvailableLululemonJacketsButton);
         viewButtonPane.add(viewLululemonJacketsButton);
         viewButtonPane.add(Box.createHorizontalStrut(10));
         viewButtonPane.add(saveButton);
         viewButtonPane.add(Box.createHorizontalStrut(5));
         viewButtonPane.add(loadButton);
-        viewButtonPane.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+    }
 
+    // MODIFIES: this
+    // EFFECTS: adds all panels to the main frame  
+    private void addComponentsToMainFrame(JScrollPane listScrollPane, JPanel buttonPane, JPanel viewButtonPane) { 
         add(listScrollPane, BorderLayout.CENTER);
         add(buttonPane, BorderLayout.NORTH);
         add(viewButtonPane, BorderLayout.SOUTH);
