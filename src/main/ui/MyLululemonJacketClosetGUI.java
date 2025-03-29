@@ -32,7 +32,13 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     private JButton saveButton;
     private JButton loadButton;
     private JButton viewLululemonJacketsButton;
-
+    private AddLululemonJacketListener addLululemonJacketListener;
+    private ViewAvailableLululemonJacketsListener viewAvailableLululemonJacketsListener;
+    private ViewLululemonJacketsListener viewLululemonJacketsListener;
+    private SaveJsonListener saveJsonListener;
+    private LoadJsonListener loadJsonListener;
+    private AddLululemonJacketListener addListener;
+   
     // MODIFIES: this
     // EFFECTS: creates MyLululemonJacketClosetGUI with title and all components initialized // TODO: 
     private MyLululemonJacketClosetGUI() {
@@ -125,46 +131,90 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: sets up action listeners for buttons and text fields
     private void setupActionListeners() {
+        createListeners();
+        setupTextFieldDocumentListeners();
+        setupButtonActionListeners();
+        setupTextFieldActionListeners();
+    }
 
-        AddLululemonJacketListener addLululemonJacketListener = new AddLululemonJacketListener(addLululemonJacketButton,
-                jacketColor, jacketFabric, jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
+   // REQUIRES: all GUI components have been initialized
+    // MODIFIES: this
+    // EFFECTS: creates all listener objects
+    private void createListeners() {
+        addLululemonJacketListener = new AddLululemonJacketListener(addLululemonJacketButton,
+        jacketColor, jacketFabric, jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
 
-        ViewAvailableLululemonJacketsListener viewAvailableLululemonJacketsListener = new ViewAvailableLululemonJacketsListener(
-                list, myLululemonJacketCloset);
+viewAvailableLululemonJacketsListener = new ViewAvailableLululemonJacketsListener(
+        list, myLululemonJacketCloset);
 
-        ViewLululemonJacketsListener viewLululemonJacketsListener = new ViewLululemonJacketsListener(list,
-                myLululemonJacketCloset);
+        viewLululemonJacketsListener = new ViewLululemonJacketsListener(list,
+        myLululemonJacketCloset);
 
-        SaveJsonListener saveJsonListener = new SaveJsonListener(myLululemonJacketCloset, jsonWriter);
-        LoadJsonListener loadJsonListener = new LoadJsonListener(myLululemonJacketCloset, jsonReader, list);
+saveJsonListener = new SaveJsonListener(myLululemonJacketCloset, jsonWriter);
+loadJsonListener = new LoadJsonListener(myLululemonJacketCloset, jsonReader, list);
 
-        AddLululemonJacketListener addListener = new AddLululemonJacketListener(addLululemonJacketButton, jacketColor,
-                jacketFabric,
-                jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
+addListener = new AddLululemonJacketListener(addLululemonJacketButton, jacketColor,
+jacketFabric,
+jacketLength, availabilityCheckbox, list, myLululemonJacketCloset);
 
+    }
+
+    // REQUIRES: all GUI components have been initialized
+    // MODIFIES: this
+    // EFFECTS: sets up document listeners for text fields
+    private void setupTextFieldDocumentListeners() {
         jacketColor.getDocument().addDocumentListener(addListener);
         jacketFabric.getDocument().addDocumentListener(addListener);
         jacketLength.getDocument().addDocumentListener(addListener);
+    }
 
+    // REQUIRES: all GUI components have been initialized
+    // MODIFIES: this
+    // EFFECTS: sets up action listeners for buttons
+    private void setupButtonActionListeners() {
         addLululemonJacketButton.addActionListener(addLululemonJacketListener);
         viewAvailableLululemonJacketsButton
                 .addActionListener(new ViewAvailableLululemonJacketsListener(list, myLululemonJacketCloset));
         viewLululemonJacketsButton.addActionListener(new ViewLululemonJacketsListener(list, myLululemonJacketCloset));
         saveButton.addActionListener(saveJsonListener);
         loadButton.addActionListener(loadJsonListener);
+    }
 
+    // REQUIRES: all GUI components have been initialized
+    // MODIFIES: this
+    // EFFECTS: sets up action listeners for text fields
+    private void setupTextFieldActionListeners() {
+        setupAddJacketTextFieldListeners();
+        setupViewAvailableJacketsTextFieldListeners();
+        setupViewJacketsTextFieldListeners();
+    }
+
+    // REQUIRES: all GUI components have been initialized
+    // MODIFIES: this
+    // EFFECTS: sets up add jacket action listeners for text fields
+    private void setupAddJacketTextFieldListeners() {
         jacketColor.addActionListener(addLululemonJacketListener);
         jacketFabric.addActionListener(addLululemonJacketListener);
         jacketLength.addActionListener(addLululemonJacketListener);
+    }
 
+    // REQUIRES: all GUI components have been initialized
+    // MODIFIES: this
+    // EFFECTS: sets up view available jackets action listeners for text fields
+    private void setupViewAvailableJacketsTextFieldListeners() {
         jacketColor.addActionListener(viewAvailableLululemonJacketsListener);
         jacketFabric.addActionListener(viewAvailableLululemonJacketsListener);
         jacketLength.addActionListener(viewAvailableLululemonJacketsListener);
+    }
 
+
+    // REQUIRES: all GUI components have been initialized
+    // MODIFIES: this
+    // EFFECTS: sets up view available jackets action listeners for text fields
+    private void setupViewJacketsTextFieldListeners() {
         jacketColor.addActionListener(viewLululemonJacketsListener);
         jacketFabric.addActionListener(viewLululemonJacketsListener);
         jacketLength.addActionListener(viewLululemonJacketsListener);
-
     }
 
     // MODIFIES: this
