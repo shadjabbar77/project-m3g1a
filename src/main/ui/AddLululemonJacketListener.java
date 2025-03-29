@@ -29,7 +29,8 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
      * REQUIRES: jacketColor to be non-null
      * MODIFIES: this
      * EFFECTS: instantiates a new AddLululemonJacketListener with the given
-     * components and model
+     * components and model consisting of addLululemonJacketButton, jacketColor, 
+     * jacketFabric, jacketLength, availabilityCheckbox, list, myLululemonJacketCloset
      */
     public AddLululemonJacketListener(JButton addLululemonJacketButton,
             JTextField jacketColor,
