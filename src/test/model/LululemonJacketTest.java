@@ -42,6 +42,34 @@ public class LululemonJacketTest {
         assertTrue(testJacket.getAvailabilityStatus());
     }
 
+    @Test 
+    void testToStringWithAvailableJacket() {
+        LululemonJacket testJacket = new LululemonJacket("Hot Red", "Luon", "Hip Length");
+        testJacket.setAvailabilityStatus(true);
+
+        String result = testJacket.toString();
+
+        assertEquals("Hot Red Luon Hip Length (Available)", result);
+    }
+
+    @Test 
+    void testToStringWithUnvailableJacket() {
+        LululemonJacket testJacket = new LululemonJacket("Hot Red", "Luon", "Hip Length");
+        testJacket.setAvailabilityStatus(false);
+
+        String result = testJacket.toString();
+
+        assertEquals("Hot Red Luon Hip Length (Not Available)", result);
+    }
+
+    
+    //@Override 
+    //public String toString() {
+   //     return color + " " + fabric + " " + length + (getAvailabilityStatus() ? " (Available)" : " (Not Available)");
+   // }
+
+
+
     @Test
     void testMarkAsAvailableToWear() {
         testJacket.markAsUnavailableToWear();
