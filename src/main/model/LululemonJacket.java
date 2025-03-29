@@ -77,11 +77,19 @@ public class LululemonJacket implements Writable {
         this.availabilityStatus = false;
     }
 
-    @Override 
+    /*
+     * EFFECTS: returns a string representation of this jacket including its color,
+     * fabric, length, and current availibility status
+     */
+    @Override
     public String toString() {
         return color + " " + fabric + " " + length + (getAvailabilityStatus() ? " (Available)" : " (Not Available)");
     }
 
+    /*
+     * EFFECTS: creates and returns a new JSONObject containing this jacket's color,
+     * fabric, length, and current availibility status
+     */
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
