@@ -62,14 +62,6 @@ public class LululemonJacketTest {
         assertEquals("Hot Red Luon Hip Length (Not Available)", result);
     }
 
-    
-    //@Override 
-    //public String toString() {
-   //     return color + " " + fabric + " " + length + (getAvailabilityStatus() ? " (Available)" : " (Not Available)");
-   // }
-
-
-
     @Test
     void testMarkAsAvailableToWear() {
         testJacket.markAsUnavailableToWear();
