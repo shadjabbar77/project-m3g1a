@@ -53,9 +53,8 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
      * MODIFIES: jacketColor, jacketFabric, jacketLength text fields,
      * myLululemonJacketCloset, list
      * EFFECTS: creates a new LululemonJacket with data from user inputted text
-     * fields and then
-     * adds the LululemonJacket to the closet, clears input text fields,
-     * updates the GUI list, and selects the newly added jacket
+     * fields and then adds the LululemonJacket to the closet, clears input text
+     * fields, updates the GUI list, and selects the newly added jacket
      */
     public void actionPerformed(ActionEvent e) {
         String color = jacketColor.getText();
