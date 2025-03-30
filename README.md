@@ -20,8 +20,8 @@ For My Lululemon Jacket Closet application, the user stories include:
 
 # Instructions for End User
 
-- You can generate the first required action related to the user story "adding multiple Xs to a Y" by: 1- Enter specifications of jacket you want to add in the text fields at the top of the panel (Color: Fabric: Length: ) 2- Click the button labelled "Add Lululemon Jacket" located at the top of the panel. 
-- You can generate the second required action related to the user story "adding multiple Xs to a Y" by: 1- Click the button labelled "View Lululemon Jackets" to view all Jackets in your closet or 1- Click the button labelled "View Available Lululemon Jackets" to view only the Available Jackets in your closet located at the bottom of the panel. 
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by: 1- Entering specifications of jacket you want to add in the text fields at the top of the panel (Color: Fabric: Length: ) 2- Clicking the button labelled "Add Lululemon Jacket" located at the top of the panel. 
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by: 1- Clicking the button labelled "View Lululemon Jackets" to view all Jackets in your closet or 1- Clicking the button labelled "View Available Lululemon Jackets" to view only the Available Jackets in your closet located at the bottom of the panel. 
 - You can locate my visual component by running the GUI and viewing the background image of the pink jacket displayed.
 - You can save the state of my application by clicking the button labelled "Save Data To File" located at the bottom of the panel. 
 - You can reload the state of my application by clicking the button labelled "Load Data From File" located at the bottom of the panel. 
