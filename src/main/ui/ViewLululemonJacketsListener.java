@@ -25,7 +25,7 @@ public class ViewLululemonJacketsListener implements ActionListener {
     }
 
     // REQUIRES: e is a valid ActionEvent initiated by a GUI component
-    // MODIFIES: list, list model, list selection state, list viewport position 
+    // MODIFIES: list, list model, list selection state, list viewport position
     // EFFECTS: updates the Jlist to display all lululemon jackets in the closet
     public void actionPerformed(ActionEvent e) {
         clearAndSetModelToCurrentLululemonJackets();

@@ -34,7 +34,8 @@ public class LoadJsonListener implements ActionListener {
     }
 
     // MODIFIES: this.myLululemonJacketCloset, this.list
-    // EFFECTS: loads the closet data from a JSON file and, updates the list model with loaded jackets;
+    // EFFECTS: loads the closet data from a JSON file and, updates the list model
+    // with loaded jackets;
     // if loaded successfully, displays confirmation message
     // if loading is unsuccessful, it displays error message
     @Override
@@ -42,11 +43,11 @@ public class LoadJsonListener implements ActionListener {
         try {
             MyLululemonJacketCloset loadedCloset = jsonReader.read();
             updateCloset(loadedCloset);
-           DefaultListModel<LululemonJacket> model = new DefaultListModel<>();
-           for (LululemonJacket jacket : myLululemonJacketCloset.getLululemonJackets()) {
-            model.addElement(jacket);
-        }
-        list.setModel(model);
+            DefaultListModel<LululemonJacket> model = new DefaultListModel<>();
+            for (LululemonJacket jacket : myLululemonJacketCloset.getLululemonJackets()) {
+                model.addElement(jacket);
+            }
+            list.setModel(model);
             JOptionPane.showMessageDialog(null,
                     "Successfully loaded " + myLululemonJacketCloset.getName() + " from file.",
                     "load Successful", JOptionPane.INFORMATION_MESSAGE);
@@ -58,18 +59,19 @@ public class LoadJsonListener implements ActionListener {
     }
 
     // MODIFIES: this.myLululemonJacketCloset
-    // EFFECTS: replaces jackets in myLululemonJacketCloset with jackets from loadedCloset
+    // EFFECTS: replaces jackets in myLululemonJacketCloset with jackets from
+    // loadedCloset
     // by first adding new jackets, then removing old ones
     private void updateCloset(MyLululemonJacketCloset loadedCloset) {
-       ArrayList<LululemonJacket> jacketsToRemove = new ArrayList<>();
-       for (LululemonJacket jacket : myLululemonJacketCloset.getLululemonJackets()) {
-        jacketsToRemove.add(jacket);
-    }
-    for (LululemonJacket jacket : loadedCloset.getLululemonJackets()) {
-        myLululemonJacketCloset.addLululemonJacket(jacket);
-    }
-       for (LululemonJacket jacket : jacketsToRemove) {
-        myLululemonJacketCloset.removeLululemonJacket(jacket);
-    }
+        ArrayList<LululemonJacket> jacketsToRemove = new ArrayList<>();
+        for (LululemonJacket jacket : myLululemonJacketCloset.getLululemonJackets()) {
+            jacketsToRemove.add(jacket);
+        }
+        for (LululemonJacket jacket : loadedCloset.getLululemonJackets()) {
+            myLululemonJacketCloset.addLululemonJacket(jacket);
+        }
+        for (LululemonJacket jacket : jacketsToRemove) {
+            myLululemonJacketCloset.removeLululemonJacket(jacket);
+        }
     }
 }

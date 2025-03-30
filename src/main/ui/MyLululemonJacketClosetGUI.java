@@ -12,10 +12,13 @@ import java.awt.*;
  * Represents the main GUI for the My Lululemon Jacket Closet application.
  * Allows users to add Lululemon Jackets to a closet and view available
  * Lululemon Jackets, and save/load data to/from a JSON file.
- * code references used for learning: 
- * How to Use Icons: https://docs.oracle.com/javase/tutorial/uiswing/components/icon.html 
- * How to Use Lists: https://docs.oracle.com/javase/tutorial/uiswing/components/list.html 
- * Smart Home UI: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters/tree/main/SmartHome/src/main/ui
+ * code references used for learning:
+ * How to Use Icons:
+ * https://docs.oracle.com/javase/tutorial/uiswing/components/icon.html
+ * How to Use Lists:
+ * https://docs.oracle.com/javase/tutorial/uiswing/components/list.html
+ * Smart Home UI:
+ * https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters/tree/main/SmartHome/src/main/ui
  */
 public class MyLululemonJacketClosetGUI extends JFrame {
     public static final int MAIN_FRAME_INDEX = 0;
@@ -23,7 +26,7 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     public static final int HEIGHT = 400;
 
     private static final String JSON_STORE = "./data/mylululemonjacketcloset.json";
-    
+
     private MyLululemonJacketCloset myLululemonJacketCloset;
     private JList<LululemonJacket> list;
     private JButton addLululemonJacketButton;
@@ -238,7 +241,8 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     }
 
     // MODIFIES: this
-    // EFFECTS: instantiates the button panel for input fields, labels, checkbox, and the 
+    // EFFECTS: instantiates the button panel for input fields, labels, checkbox,
+    // and the
     // addLululemonJacketsButton
     private JPanel createButtonPane() {
         JPanel buttonPane = new JPanel();

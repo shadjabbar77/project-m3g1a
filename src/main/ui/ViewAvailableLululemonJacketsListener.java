@@ -28,8 +28,9 @@ public class ViewAvailableLululemonJacketsListener implements ActionListener {
     }
 
     // REQUIRES: e is a valid ActionEvent initiated by a GUI component
-    // MODIFIES: list, list model, list selection state, list viewport position 
-    // EFFECTS: updates the Jlist to display only available lululemon jackets in the closet
+    // MODIFIES: list, list model, list selection state, list viewport position
+    // EFFECTS: updates the Jlist to display only available lululemon jackets in the
+    // closet
     public void actionPerformed(ActionEvent e) {
         clearAndSetModelToAvailableLululemonJackets();
         selectFirstJacketIfOneIsContainedWithinCloset();
@@ -38,7 +39,7 @@ public class ViewAvailableLululemonJacketsListener implements ActionListener {
 
     // REQUIRES: list to be instantiated with a DefaultListModel
     // MODIFIES: list (list's model content)
-    // EFFECTS: removes all jackets from list model and sets the model to add only 
+    // EFFECTS: removes all jackets from list model and sets the model to add only
     // the available lululemon jackets from the closet
     public void clearAndSetModelToAvailableLululemonJackets() {
         DefaultListModel<LululemonJacket> listModel = (DefaultListModel<LululemonJacket>) list.getModel();
@@ -51,9 +52,11 @@ public class ViewAvailableLululemonJacketsListener implements ActionListener {
         list.setModel(listModel);
     }
 
-    // REQUIRES: list has been set to contain available lululemon jackets with a DefaultListModel
+    // REQUIRES: list has been set to contain available lululemon jackets with a
+    // DefaultListModel
     // MODIFIES: list (the selection state and viewport position of list)
-    // EFFECTS: if list size is 1 or more, selects and displays first jacket in the list
+    // EFFECTS: if list size is 1 or more, selects and displays first jacket in the
+    // list
     public void selectFirstJacketIfOneIsContainedWithinCloset() {
         DefaultListModel<LululemonJacket> listModel = (DefaultListModel<LululemonJacket>) list.getModel();
         if (listModel.getSize() > 0) {
@@ -61,7 +64,7 @@ public class ViewAvailableLululemonJacketsListener implements ActionListener {
             list.ensureIndexIsVisible(0);
         }
     }
-        
+
     // MODIFIES: list (list's visual appearance)
     // EFFECTS: refreshes the list display to reflect any changes made to the model
     public void refreshListDisplay() {
