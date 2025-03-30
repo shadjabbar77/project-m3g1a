@@ -1,6 +1,5 @@
 package ui;
 
-import java.awt.event.ActionEvent;
 import java.io.FileNotFoundException;
 
 import model.MyLululemonJacketCloset;
@@ -13,6 +12,10 @@ import java.awt.event.*;
 // saving the MyLululemonJacketCloset data to a JSON file upon
 // pressing the "save to file" gui button, displaying success or
 // error messages, respectively.
+// code references used for learning: 
+// How to Use Icons: https://docs.oracle.com/javase/tutorial/uiswing/components/icon.html 
+// How to Use Lists: https://docs.oracle.com/javase/tutorial/uiswing/components/list.html 
+// Smart Home UI: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters/tree/main/SmartHome/src/main/ui
 public class SaveJsonListener implements ActionListener {
     private MyLululemonJacketCloset myLululemonJacketCloset;
     private JsonWriter jsonWriter;

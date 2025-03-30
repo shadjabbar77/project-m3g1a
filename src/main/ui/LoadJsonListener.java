@@ -1,8 +1,5 @@
 package ui;
 
-import javax.swing.DefaultListModel;
-import javax.swing.JOptionPane;
-
 import model.LululemonJacket;
 import model.MyLululemonJacketCloset;
 import persistence.JsonReader;
@@ -16,6 +13,10 @@ import javax.swing.*;
 
 // Represents a LoadJsonListener class that implements ActionListener
 // Loads lululemon jacket closet data from a JSON file and updates the GUI list display
+// code references used for learning: 
+// How to Use Icons: https://docs.oracle.com/javase/tutorial/uiswing/components/icon.html 
+// How to Use Lists: https://docs.oracle.com/javase/tutorial/uiswing/components/list.html 
+// Smart Home UI: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters/tree/main/SmartHome/src/main/ui
 public class LoadJsonListener implements ActionListener {
     private MyLululemonJacketCloset myLululemonJacketCloset;
     private JsonReader jsonReader;

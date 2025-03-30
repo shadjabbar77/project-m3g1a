@@ -16,6 +16,10 @@ import model.MyLululemonJacketCloset;
 // Carries out enabling and disabling the addLululemonJacketButton. 
 // Implements ActionListener for the addLululemonJacketButton.
 // Implements DocumentListener for the inputted texts' field validation.
+// code references used for learning: 
+// How to Use Icons: https://docs.oracle.com/javase/tutorial/uiswing/components/icon.html 
+// How to Use Lists: https://docs.oracle.com/javase/tutorial/uiswing/components/list.html 
+// Smart Home UI: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters/tree/main/SmartHome/src/main/ui 
 public class AddLululemonJacketListener implements ActionListener, DocumentListener {
     private boolean alreadyEnabled = false;
     private JButton addLululemonJacketButton;

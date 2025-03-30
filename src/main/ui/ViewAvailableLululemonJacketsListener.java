@@ -9,6 +9,10 @@ import model.MyLululemonJacketCloset;
 // Represents a ViewAvailableLululemonJacketsListener class which implements ActionListener that 
 // displays only the available Lululemon jackets from a MyLululemonJacketCloset object when the
 // View Available Lululemon Jackets is pressed.
+// code references used for learning: 
+// How to Use Icons: https://docs.oracle.com/javase/tutorial/uiswing/components/icon.html 
+// How to Use Lists: https://docs.oracle.com/javase/tutorial/uiswing/components/list.html 
+// Smart Home UI: https://github.students.cs.ubc.ca/CPSC210/LongFormProblemStarters/tree/main/SmartHome/src/main/ui
 public class ViewAvailableLululemonJacketsListener implements ActionListener {
     private JList<LululemonJacket> list;
     private MyLululemonJacketCloset myLululemonJacketCloset;
