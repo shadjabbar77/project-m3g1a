@@ -7,7 +7,7 @@ import model.LululemonJacket;
 import model.MyLululemonJacketCloset;
 
 // Represents a ViewLululemonJacketsListener class which implements ActionListener that 
-// displays all of the Lululemon jackets within the closet when ViewLululemonJacketsButton 
+// displays all of the Lululemon jackets within the closet when GUI ViewLululemonJacketsButton 
 //is pressed.
 public class ViewLululemonJacketsListener implements ActionListener {
     private JList<LululemonJacket> list;
@@ -21,7 +21,7 @@ public class ViewLululemonJacketsListener implements ActionListener {
     }
 
     // REQUIRES: e is a valid ActionEvent initiated by a GUI component
-    // MODIFIES: list, list model
+    // MODIFIES: list, list model, list selection state, list viewport position 
     // EFFECTS: updates the Jlist to display all lululemon jackets in the closet
     public void actionPerformed(ActionEvent e) {
         clearAndSetModelToCurrentLululemonJackets();
