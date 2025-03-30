@@ -8,7 +8,8 @@ import javax.swing.event.*;
 import model.LululemonJacket;
 import model.MyLululemonJacketCloset;
 
-// Represents AddLululemonJacketListener class for MyLululemonJacketClosetGUI that handles the function of adding Lululemon Jackets to the closet.
+// Represents AddLululemonJacketListener class for MyLululemonJacketClosetGUI 
+// that handles the function of adding Lululemon Jackets to the closet.
 // Responds to button actions to create new jacket objects from text fields inputted by the user.
 // Updates the jacket list display once the view jacket buttons are pressed. 
 // Carries out text field validation.
@@ -29,8 +30,9 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
      * REQUIRES: jacketColor to be non-null
      * MODIFIES: this
      * EFFECTS: instantiates a new AddLululemonJacketListener with the given
-     * components and model consisting of addLululemonJacketButton, jacketColor, 
-     * jacketFabric, jacketLength, availabilityCheckbox, list, myLululemonJacketCloset
+     * components and model consisting of addLululemonJacketButton, jacketColor,
+     * jacketFabric, jacketLength, availabilityCheckbox, list,
+     * myLululemonJacketCloset
      */
     public AddLululemonJacketListener(JButton addLululemonJacketButton,
             JTextField jacketColor,
@@ -49,7 +51,7 @@ public class AddLululemonJacketListener implements ActionListener, DocumentListe
 
     }
 
-    /*  
+    /*
      * REQUIRES: e is a valid ActionEvent initiated by a GUI component
      * MODIFIES: jacketColor, jacketFabric, jacketLength text fields,
      * myLululemonJacketCloset, list

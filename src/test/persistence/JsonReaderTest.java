@@ -15,10 +15,9 @@ import static org.junit.jupiter.api.Assertions.*;
 class JsonReaderTest extends JsonTest {
 
     @Test
-    void testReaderNonExistentFile() { 
+    void testReaderNonExistentFile() {
         assertThrows(IOException.class, () -> new JsonReader("./data/testReaderEmptyClosets.json").read());
     }
-
 
     @Test
     void testReaderEmptyCloset() throws IOException {
@@ -27,7 +26,6 @@ class JsonReaderTest extends JsonTest {
         assertEquals("My Lululemon Jacket Closet", myLululemonJacketCloset.getName());
         assertEquals(0, myLululemonJacketCloset.getClosetSize());
     }
-
 
     @Test
     void testReaderGeneralCloset() throws IOException {

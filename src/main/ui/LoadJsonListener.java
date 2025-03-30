@@ -20,7 +20,8 @@ public class LoadJsonListener implements ActionListener {
     private JList<LululemonJacket> list;
 
     /*
-     * EFFECTS: instantiates a new LoadJsonListener object with the given components of 
+     * EFFECTS: instantiates a new LoadJsonListener object with the given components
+     * of
      * myLululemonJacketCloset, jsonReader, list
      */
     public LoadJsonListener(MyLululemonJacketCloset myLululemonJacketCloset,
@@ -54,7 +55,7 @@ public class LoadJsonListener implements ActionListener {
     }
 
     // MODIFIES: this.myLululemonJacketCloset
-    // EFFECTS: clears all jackets from myLululemonJacketCloset and 
+    // EFFECTS: clears all jackets from myLululemonJacketCloset and
     // replaces them with jackets from loadedCloset
     private void updateCloset(MyLululemonJacketCloset loadedCloset) {
         while (myLululemonJacketCloset.getLululemonJackets().size() > 0) {
@@ -67,4 +68,3 @@ public class LoadJsonListener implements ActionListener {
     }
 
 }
-

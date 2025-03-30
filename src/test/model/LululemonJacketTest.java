@@ -42,7 +42,7 @@ public class LululemonJacketTest {
         assertTrue(testJacket.getAvailabilityStatus());
     }
 
-    @Test 
+    @Test
     void testToStringWithAvailableJacket() {
         LululemonJacket testJacket = new LululemonJacket("Hot Red", "Luon", "Hip Length");
         testJacket.setAvailabilityStatus(true);
@@ -52,7 +52,7 @@ public class LululemonJacketTest {
         assertEquals("Hot Red Luon Hip Length (Available)", result);
     }
 
-    @Test 
+    @Test
     void testToStringWithUnvailableJacket() {
         LululemonJacket testJacket = new LululemonJacket("Hot Red", "Luon", "Hip Length");
         testJacket.setAvailabilityStatus(false);
