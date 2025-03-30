@@ -24,26 +24,43 @@ public class ViewAvailableLululemonJacketsListener implements ActionListener {
     }
 
     // REQUIRES: e is a valid ActionEvent initiated by a GUI component
-    // MODIFIES: list
-    // EFFECTS: clears the list model, adds all available jackets from
-    // myLululemonJacketCloset,
-    // if the list is not empty, selects the first item and refreshes the list
-    // display through repaint and revalidate
+    // MODIFIES: list, list model, list selection state, list viewport position 
+    // EFFECTS: updates the Jlist to display only available lululemon jackets in the closet
     public void actionPerformed(ActionEvent e) {
+        clearAndSetModelToAvailableLululemonJackets();
+        selectFirstJacketIfOneIsContainedWithinCloset();
+        refreshListDisplay();
+    }
+
+    // REQUIRES: list to be instantiated with a DefaultListModel
+    // MODIFIES: list (list's model content)
+    // EFFECTS: removes all jackets from list model and sets the model to add only 
+    // the available lululemon jackets from the closet
+    public void clearAndSetModelToAvailableLululemonJackets() {
         DefaultListModel<LululemonJacket> listModel = (DefaultListModel<LululemonJacket>) list.getModel();
         listModel.clear();
-
         for (LululemonJacket jacket : myLululemonJacketCloset.getLululemonJackets()) {
             if (jacket.getAvailabilityStatus()) {
                 listModel.addElement(jacket);
             }
         }
         list.setModel(listModel);
+    }
+
+    // REQUIRES: list has been set to contain available lululemon jackets with a DefaultListModel
+    // MODIFIES: list (the selection state and viewport position of list)
+    // EFFECTS: if list size is 1 or more, selects and displays first jacket in the list
+    public void selectFirstJacketIfOneIsContainedWithinCloset() {
+        DefaultListModel<LululemonJacket> listModel = (DefaultListModel<LululemonJacket>) list.getModel();
         if (listModel.getSize() > 0) {
             list.setSelectedIndex(0);
             list.ensureIndexIsVisible(0);
         }
-
+    }
+        
+    // MODIFIES: list (list's visual appearance)
+    // EFFECTS: refreshes the list display to reflect any changes made to the model
+    public void refreshListDisplay() {
         list.repaint();
         list.revalidate();
     }
