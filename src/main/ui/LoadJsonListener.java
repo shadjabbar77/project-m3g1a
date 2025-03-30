@@ -57,8 +57,8 @@ public class LoadJsonListener implements ActionListener {
     }
 
     // MODIFIES: this.myLululemonJacketCloset
-    // EFFECTS: updates myLululemonJacketCloset by removing all existing jackets
-    // and adding all jackets from loadedCloset
+    // EFFECTS: replaces jackets in myLululemonJacketCloset with jackets from loadedCloset
+    // by first adding new jackets, then removing old ones
     private void updateCloset(MyLululemonJacketCloset loadedCloset) {
        ArrayList<LululemonJacket> jacketsToRemove = new ArrayList<>();
        for (LululemonJacket jacket : myLululemonJacketCloset.getLululemonJackets()) {
