@@ -9,17 +9,16 @@ import persistence.JsonWriter;
 import javax.swing.JOptionPane;
 import java.awt.event.*;
 
-// Represents a SaveJsonListener class which implements ActionListener.
+// Represents a SaveJsonListener class which implements ActionListener,
 // saving the MyLululemonJacketCloset data to a JSON file upon
 // pressing the "save to file" gui button, displaying success or
-// error messages, respectively, within the gui after user presses 
-// the "save to file" gui button.
+// error messages, respectively.
 public class SaveJsonListener implements ActionListener {
     private MyLululemonJacketCloset myLululemonJacketCloset;
     private JsonWriter jsonWriter;
 
     // MODIFIES: this
-    // REQUIRES: instantiates a new SaveJsonListener with the provided My Lululemon
+    // EFFECTS: instantiates a new SaveJsonListener with the provided My Lululemon
     // Jacket Closet and JSON writer
     public SaveJsonListener(MyLululemonJacketCloset myLululemonJacketCloset, JsonWriter jsonWriter) {
         this.myLululemonJacketCloset = myLululemonJacketCloset;
