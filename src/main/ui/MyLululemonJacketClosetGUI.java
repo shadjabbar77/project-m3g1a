@@ -14,11 +14,12 @@ import java.awt.*;
  * Lululemon Jackets.
  */
 public class MyLululemonJacketClosetGUI extends JFrame {
-    public static final int mainFrameIndex = 0; // TODO: CHECK PROPER NAMING CONVENTIONS
-    private static final String JSON_STORE = "./data/mylululemonjacketcloset.json";
-
+    public static final int MAIN_FRAME_INDEX = 0;
     public static final int WIDTH = 600;
     public static final int HEIGHT = 400;
+
+    private static final String JSON_STORE = "./data/mylululemonjacketcloset.json";
+    
     private MyLululemonJacketCloset myLululemonJacketCloset;
     private JList<LululemonJacket> list;
     private JButton addLululemonJacketButton;
@@ -38,10 +39,13 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     private SaveJsonListener saveJsonListener;
     private LoadJsonListener loadJsonListener;
     private AddLululemonJacketListener addListener;
+    private JLabel colorLabel;
+    private JLabel fabricLabel;
+    private JLabel lengthLabel;
 
     // MODIFIES: this
-    // EFFECTS: creates MyLululemonJacketClosetGUI with title and all components
-    // initialized // TODO:
+    // EFFECTS: creates MyLululemonJacketClosetGUI with title and all GUI components
+    // initialized including frame, data structures and event listeners.
     private MyLululemonJacketClosetGUI() {
         super("My Lululemon Jacket Closet Management");
         initializeFrame();
@@ -50,7 +54,6 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         initializeTextFields();
         setupButtons();
         setupActionListeners();
-        ;
         setupLayout(listScrollPane);
         setupImagePanel();
         finalizeFrame();
@@ -100,6 +103,10 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         jacketColor.setMaximumSize(new Dimension(110, 50));
         jacketFabric.setMaximumSize(new Dimension(110, 50));
         jacketLength.setMaximumSize(new Dimension(110, 50));
+
+        colorLabel = new JLabel("Color:");
+        fabricLabel = new JLabel("Fabric:");
+        lengthLabel = new JLabel("Length:");
     }
 
     // MODIFIES: this
@@ -219,16 +226,17 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     }
 
     // MODIFIES: this
-    // EFFECTS: sets up the layout of the GUI components 
-    private void setupLayout(JScrollPane listScrollPane) { 
+    // EFFECTS: sets up the layout of the GUI components
+    private void setupLayout(JScrollPane listScrollPane) {
         JPanel buttonPane = createButtonPane();
         JPanel viewButtonPane = createViewButtonPane();
         addComponentsToMainFrame(listScrollPane, buttonPane, viewButtonPane);
     }
 
     // MODIFIES: this
-    // EFFECTS: instantiates the button panel for input fields and the addLululemonJacketsButton 
-    private JPanel createButtonPane() { 
+    // EFFECTS: instantiates the button panel for input fields and the
+    // addLululemonJacketsButton
+    private JPanel createButtonPane() {
         JPanel buttonPane = new JPanel();
         configureButtonPaneLayout(buttonPane);
         addComponentsToButtonPane(buttonPane);
@@ -237,20 +245,23 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     }
 
     // MODIFIES: buttonPane
-    // EFFECTS: sets the layout manager for the button panel  
-    private void configureButtonPaneLayout(JPanel buttonPane) { 
+    // EFFECTS: sets the layout manager for the button panel
+    private void configureButtonPaneLayout(JPanel buttonPane) {
         buttonPane.setLayout(new BoxLayout(buttonPane,
-        BoxLayout.LINE_AXIS));
+                BoxLayout.LINE_AXIS));
     }
 
     // MODIFIES: buttonPane
     // EFFECTS: adds all components to the button panel
-    private void addComponentsToButtonPane(JPanel buttonPane) { 
+    private void addComponentsToButtonPane(JPanel buttonPane) {
         buttonPane.add(Box.createHorizontalStrut(5));
         buttonPane.add(new JSeparator(SwingConstants.VERTICAL));
         buttonPane.add(Box.createHorizontalStrut(5));
+        buttonPane.add(colorLabel);
         buttonPane.add(jacketColor);
+        buttonPane.add(fabricLabel);
         buttonPane.add(jacketFabric);
+        buttonPane.add(lengthLabel);
         buttonPane.add(jacketLength);
         buttonPane.add(availabilityCheckbox);
         buttonPane.add(addLululemonJacketButton);
@@ -258,7 +269,7 @@ public class MyLululemonJacketClosetGUI extends JFrame {
 
     // MODIFIES: this
     // EFFECTS: creates and configures the view button panel
-    private JPanel createViewButtonPane() { 
+    private JPanel createViewButtonPane() {
         JPanel viewButtonPane = new JPanel();
         configureViewButtonPaneLayout(viewButtonPane);
         addComponentsToViewButtonPane(viewButtonPane);
@@ -268,13 +279,13 @@ public class MyLululemonJacketClosetGUI extends JFrame {
 
     // MODIFIES: viewButtonPane
     // EFFECTS: sets the layout manager for the view button panel
-    private void configureViewButtonPaneLayout(JPanel viewButtonPane) { 
+    private void configureViewButtonPaneLayout(JPanel viewButtonPane) {
         viewButtonPane.setLayout(new BoxLayout(viewButtonPane, BoxLayout.LINE_AXIS));
     }
 
     // MODIFIES: viewButtonPane
-    // EFFECTS: adds all the components to the view button panel 
-    private void addComponentsToViewButtonPane(JPanel viewButtonPane) { 
+    // EFFECTS: adds all the components to the view button panel
+    private void addComponentsToViewButtonPane(JPanel viewButtonPane) {
         viewButtonPane.add(viewAvailableLululemonJacketsButton);
         viewButtonPane.add(viewLululemonJacketsButton);
         viewButtonPane.add(Box.createHorizontalStrut(10));
@@ -284,8 +295,8 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     }
 
     // MODIFIES: this
-    // EFFECTS: adds all panels to the main frame  
-    private void addComponentsToMainFrame(JScrollPane listScrollPane, JPanel buttonPane, JPanel viewButtonPane) { 
+    // EFFECTS: adds all panels to the main frame
+    private void addComponentsToMainFrame(JScrollPane listScrollPane, JPanel buttonPane, JPanel viewButtonPane) {
         add(listScrollPane, BorderLayout.CENTER);
         add(buttonPane, BorderLayout.NORTH);
         add(viewButtonPane, BorderLayout.SOUTH);
