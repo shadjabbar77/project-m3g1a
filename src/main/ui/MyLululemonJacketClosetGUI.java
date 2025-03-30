@@ -11,7 +11,7 @@ import java.awt.*;
 /**
  * Represents the main GUI for the My Lululemon Jacket Closet application.
  * Allows users to add Lululemon Jackets to a closet and view available
- * Lululemon Jackets.
+ * Lululemon Jackets, and save/load data to/from a JSON file.
  */
 public class MyLululemonJacketClosetGUI extends JFrame {
     public static final int MAIN_FRAME_INDEX = 0;
@@ -218,7 +218,7 @@ public class MyLululemonJacketClosetGUI extends JFrame {
 
     // REQUIRES: all GUI components have been initialized
     // MODIFIES: this
-    // EFFECTS: sets up view available jackets action listeners for text fields
+    // EFFECTS: sets up view (all current) jackets action listeners for text fields
     private void setupViewJacketsTextFieldListeners() {
         jacketColor.addActionListener(viewLululemonJacketsListener);
         jacketFabric.addActionListener(viewLululemonJacketsListener);
@@ -234,7 +234,7 @@ public class MyLululemonJacketClosetGUI extends JFrame {
     }
 
     // MODIFIES: this
-    // EFFECTS: instantiates the button panel for input fields and the
+    // EFFECTS: instantiates the button panel for input fields, labels, checkbox, and the 
     // addLululemonJacketsButton
     private JPanel createButtonPane() {
         JPanel buttonPane = new JPanel();
