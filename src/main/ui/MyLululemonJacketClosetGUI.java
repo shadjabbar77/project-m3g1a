@@ -92,10 +92,7 @@ public class MyLululemonJacketClosetGUI extends JFrame {
                 break;
             }
         }
-
-        // Collect events, filtering appropriately
         for (Event event : EventLog.getInstance()) {
-            // Skip "Added" events that happened at the exact same time as loading
             if (hasLoadedFromJson && event.getDescription().startsWith("Added")
                     &&
                     Math.abs(event.getDate().getTime() - loadTime.getTime()) < 1000) {
@@ -103,11 +100,7 @@ public class MyLululemonJacketClosetGUI extends JFrame {
             }
             sortedEvents.add(event);
         }
-
-        // Sort events based on date
         sortedEvents.sort((e1, e2) -> e1.getDate().compareTo(e2.getDate()));
-
-        // Print out the sorted events
         for (Event event : sortedEvents) {
             System.out.println(event.toString() + "\n");
         }
