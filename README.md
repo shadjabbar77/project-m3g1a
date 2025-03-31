@@ -56,6 +56,12 @@ Added A Lululemon Jacket to My Lululemon Jacket Closet!
 
 Sun Mar 30 22:44:46 PDT 2025
 Closet was filtered to view only Available Lululemon Jackets within 
-My Lululemon Jacket Closet!                                         
+My Lululemon Jacket Closet!    
+
+# Phase 4: Task 3
+
+  I would like to identify a couple changes that I would like to make if I had more time. I would start off by trying to make my GUI program have a faster run time by refactoring the class and paying special attention to the action lister classes. While I do not have a lot of coding experience to currently implement this improvement functionality, I did notice that the console GUI output was taking around 10-18 seconds to load the eventlogs added within the model package, which sounds like a great candidate for refactortization.
+
+  I would also like to improve the layout and display of the GUI application to display the specific jacket with its specific color, fabric and length in the form of an image upon addition to the GUI with a pop up screen which displays a success message right after adding the jackets to the closet. This way the GUI includes more interaction with the users and makes the interface more attractive and provides a much better user experience with this improvement in display functionality as the current GUI only displays one jacket through out the runtime of the GUI application.
 
 
