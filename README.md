@@ -25,3 +25,35 @@ For My Lululemon Jacket Closet application, the user stories include:
 - You can locate my visual component by running the GUI and viewing the background image of the pink jacket displayed.
 - You can save the state of my application by clicking the button labelled "Save Data To File" located at the bottom of the panel. 
 - You can reload the state of my application by clicking the button labelled "Load Data From File" located at the bottom of the panel. 
+
+# Phase 4: Task 2
+
+Sun Mar 30 22:43:58 PDT 2025
+Jackets were loaded from Json file: mylululemonjacketcloset.json
+
+Sun Mar 30 22:44:09 PDT 2025
+Added A Lululemon Jacket to My Lululemon Jacket Closet!
+
+Sun Mar 30 22:44:12 PDT 2025
+Added A Lululemon Jacket to My Lululemon Jacket Closet!
+
+Sun Mar 30 22:44:17 PDT 2025
+Closet was filtered to view only Available Lululemon Jackets within 
+My Lululemon Jacket Closet!
+
+Sun Mar 30 22:44:30 PDT 2025
+Jackets were loaded from Json file: mylululemonjacketcloset.json
+
+Sun Mar 30 22:44:34 PDT 2025
+Closet was filtered to view only Available Lululemon Jackets within 
+My Lululemon Jacket Closet!
+                                         
+Sun Mar 30 22:44:39 PDT 2025
+Added A Lululemon Jacket to My Lululemon Jacket Closet!
+
+Sun Mar 30 22:44:43 PDT 2025
+Added A Lululemon Jacket to My Lululemon Jacket Closet!
+
+Sun Mar 30 22:44:46 PDT 2025
+Closet was filtered to view only Available Lululemon Jackets within 
+My Lululemon Jacket Closet!                                         
