@@ -17,6 +17,9 @@ public class ViewLululemonJacketsListener implements ActionListener {
     private JList<LululemonJacket> list;
     private MyLululemonJacketCloset myLululemonJacketCloset;
 
+    // MODIFIES: this.list, this.myLululemonJacketCloset
+    // EFFECTS: instantiates a ViewLululemonJacketsListener that references the 
+    // given Jlist and jacket closet.
     public ViewLululemonJacketsListener(
             JList<LululemonJacket> list,
             MyLululemonJacketCloset myLululemonJacketCloset) {
