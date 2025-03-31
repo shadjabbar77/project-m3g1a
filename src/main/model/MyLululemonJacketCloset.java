@@ -17,6 +17,7 @@ import exceptions.EmptyException;
 public class MyLululemonJacketCloset implements Writable {
     private String name;
     private ArrayList<LululemonJacket> lululemonJackets;
+    private boolean isLoading = false;
 
     /*
      * EFFECTS: constructs a closet with a name and an empty list of lululemon
@@ -31,9 +32,49 @@ public class MyLululemonJacketCloset implements Writable {
      * MODIFIES: this.lululemonJackets (ArrayList<LululemonJacket>)
      * EFFECTS: adds the provided Lululemon Jacket to the closet
      */
-    public void addLululemonJacket(LululemonJacket lululemonJacket) {
-        lululemonJackets.add(lululemonJacket);
+    public synchronized void addLululemonJacket(LululemonJacket lululemonJacket) {
+        this.lululemonJackets.add(lululemonJacket);
+
+        if (!isLoading) {
+            synchronized (EventLog.getInstance()) {
+                EventLog.getInstance().logEvent(new Event("Added A Lululemon Jacket to " + this.getName() + "!"));
+            }
+        }
     }
+
+    // MODIFIES: lululemonJackets
+    // EFFECTS: produces a filtered list of lululemon jackets, if boolean it revieves is true, produces available
+    // otherwise, produces unavailable jackets within list
+    public synchronized ArrayList<LululemonJacket> filterAvailableLululemonJackets(boolean availabilityStatus) {
+        ArrayList<LululemonJacket> filteredAvailableLululemonJackets = new ArrayList<>();
+        for (LululemonJacket lululemonJacket : lululemonJackets) {
+            if (lululemonJacket.getAvailabilityStatus() == availabilityStatus) {
+                filteredAvailableLululemonJackets.add(lululemonJacket);
+            }
+        }
+
+        if (!isLoading) {
+            synchronized (EventLog.getInstance()) {
+                EventLog.getInstance().logEvent(new Event("Closet was filtered to view only Available Lululemon Jackets within " + this.getName() + "!")); 
+                 
+            }
+           
+        }
+
+
+        return filteredAvailableLululemonJackets;
+    }
+
+
+    public synchronized void setLoading(boolean loading) {
+        if (isLoading && !loading) {
+            EventLog.getInstance().logEvent(new Event("Jackets were loaded from Json file: mylululemonjacketcloset.json"));
+  
+        }
+        isLoading = loading;
+    }
+
+
 
     // EFFECTS: returns an unmodifiable list of Lululemon Jackets in the closet
     public List<LululemonJacket> getLululemonJackets() {
