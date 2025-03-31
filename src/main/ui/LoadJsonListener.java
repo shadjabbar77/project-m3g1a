@@ -40,9 +40,15 @@ public class LoadJsonListener implements ActionListener {
     // if loading is unsuccessful, it displays error message
     @Override
     public void actionPerformed(ActionEvent e) {
+            myLululemonJacketCloset.setLoading(true);
         try {
             MyLululemonJacketCloset loadedCloset = jsonReader.read();
+
+            //loadedCloset.setLoading(true);
             updateCloset(loadedCloset);
+            
+            myLululemonJacketCloset.setLoading(false);
+
             DefaultListModel<LululemonJacket> model = new DefaultListModel<>();
             for (LululemonJacket jacket : myLululemonJacketCloset.getLululemonJackets()) {
                 model.addElement(jacket);
@@ -55,23 +61,31 @@ public class LoadJsonListener implements ActionListener {
             JOptionPane.showMessageDialog(null,
                     "Unable to load from file: " + ex.getMessage(),
                     "Load Error", JOptionPane.ERROR_MESSAGE);
-        }
+        } 
     }
+    
 
     // MODIFIES: this.myLululemonJacketCloset
     // EFFECTS: replaces jackets in myLululemonJacketCloset with jackets from
-    // loadedCloset
-    // by first adding new jackets, then removing old ones
+    // loadedCloset by first adding new jackets, then removing old ones
     private void updateCloset(MyLululemonJacketCloset loadedCloset) {
+            myLululemonJacketCloset.setLoading(true);
+
         ArrayList<LululemonJacket> jacketsToRemove = new ArrayList<>();
+
         for (LululemonJacket jacket : myLululemonJacketCloset.getLululemonJackets()) {
             jacketsToRemove.add(jacket);
         }
-        for (LululemonJacket jacket : loadedCloset.getLululemonJackets()) {
-            myLululemonJacketCloset.addLululemonJacket(jacket);
-        }
+    
         for (LululemonJacket jacket : jacketsToRemove) {
             myLululemonJacketCloset.removeLululemonJacket(jacket);
         }
+
+       
+        for (LululemonJacket jacket : loadedCloset.getLululemonJackets()) {
+            myLululemonJacketCloset.addLululemonJacket(jacket);
+        }
+       
+        myLululemonJacketCloset.setLoading(false);
     }
 }
