@@ -70,10 +70,17 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         setupImagePanel();
         finalizeFrame();
 
-       
-this.addWindowListener(new WindowAdapter() {
-    @Override
-    public void windowClosing(WindowEvent e) {
+        this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                handleWindowClosing();
+            }
+        });
+    }
+
+    // EFFECTS: Handles the window closing event and prints events accordingly to
+    // console
+    private void handleWindowClosing() {
         java.util.List<Event> sortedEvents = new java.util.ArrayList<>();
         boolean hasLoadedFromJson = false;
         java.util.Date loadTime = null;
@@ -89,11 +96,11 @@ this.addWindowListener(new WindowAdapter() {
         // Collect events, filtering appropriately
         for (Event event : EventLog.getInstance()) {
             // Skip "Added" events that happened at the exact same time as loading
-            if (hasLoadedFromJson && event.getDescription().startsWith("Added") &&
+            if (hasLoadedFromJson && event.getDescription().startsWith("Added")
+                    &&
                     Math.abs(event.getDate().getTime() - loadTime.getTime()) < 1000) {
                 continue;
             }
-
             sortedEvents.add(event);
         }
 
@@ -104,9 +111,6 @@ this.addWindowListener(new WindowAdapter() {
         for (Event event : sortedEvents) {
             System.out.println(event.toString() + "\n");
         }
-    }
-});
-
     }
 
     // MODIFIES: this
