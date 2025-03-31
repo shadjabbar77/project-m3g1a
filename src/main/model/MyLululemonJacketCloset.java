@@ -43,7 +43,8 @@ public class MyLululemonJacketCloset implements Writable {
     }
 
     // MODIFIES: lululemonJackets
-    // EFFECTS: produces a filtered list of lululemon jackets, if boolean it revieves is true, produces available
+    // EFFECTS: produces a filtered list of lululemon jackets, if boolean it
+    // revieves is true, produces available
     // otherwise, produces unavailable jackets within list
     public synchronized ArrayList<LululemonJacket> filterAvailableLululemonJackets(boolean availabilityStatus) {
         ArrayList<LululemonJacket> filteredAvailableLululemonJackets = new ArrayList<>();
@@ -55,26 +56,25 @@ public class MyLululemonJacketCloset implements Writable {
 
         if (!isLoading) {
             synchronized (EventLog.getInstance()) {
-                EventLog.getInstance().logEvent(new Event("Closet was filtered to view only Available Lululemon Jackets within " + this.getName() + "!")); 
-                 
-            }
-           
-        }
+                EventLog.getInstance().logEvent(new Event("Closet was filtered " 
+                        + "to view only " + "Available Lululemon Jackets within "
+                        + this.getName() + "!"));
 
+            }
+
+        }
 
         return filteredAvailableLululemonJackets;
     }
 
-
     public synchronized void setLoading(boolean loading) {
         if (isLoading && !loading) {
-            EventLog.getInstance().logEvent(new Event("Jackets were loaded from Json file: mylululemonjacketcloset.json"));
-  
+            EventLog.getInstance().logEvent(new Event("Jackets were loaded from Json file: "
+                    + "mylululemonjacketcloset.json"));
+
         }
         isLoading = loading;
     }
-
-
 
     // EFFECTS: returns an unmodifiable list of Lululemon Jackets in the closet
     public List<LululemonJacket> getLululemonJackets() {
