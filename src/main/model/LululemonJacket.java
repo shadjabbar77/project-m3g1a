@@ -12,7 +12,7 @@ public class LululemonJacket implements Writable {
     private String fabric;
     private String length;
     private boolean availabilityStatus;
-
+   
     /*
      * EFFECTS: constructs a new Lululemon Jacket with a color, fabric, length
      * with an available to wear (*clean*) status
@@ -35,6 +35,7 @@ public class LululemonJacket implements Writable {
     public void setLength(String newLength) {
         this.length = newLength;
     }
+
 
     public void setAvailabilityStatus(boolean newAvailabilityStatus) {
         this.availabilityStatus = newAvailabilityStatus;
