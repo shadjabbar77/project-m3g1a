@@ -2,8 +2,13 @@ package ui;
 
 import model.LululemonJacket;
 import model.MyLululemonJacketCloset;
+import model.Event;
+import model.EventLog;
 import persistence.JsonWriter;
 import persistence.JsonReader;
+
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.*;
 import java.awt.*;
@@ -64,6 +69,44 @@ public class MyLululemonJacketClosetGUI extends JFrame {
         setupLayout(listScrollPane);
         setupImagePanel();
         finalizeFrame();
+
+       
+this.addWindowListener(new WindowAdapter() {
+    @Override
+    public void windowClosing(WindowEvent e) {
+        java.util.List<Event> sortedEvents = new java.util.ArrayList<>();
+        boolean hasLoadedFromJson = false;
+        java.util.Date loadTime = null;
+
+        for (Event event : EventLog.getInstance()) {
+            if (event.getDescription().contains("Jackets were loaded from Json file")) {
+                hasLoadedFromJson = true;
+                loadTime = event.getDate();
+                break;
+            }
+        }
+
+        // Collect events, filtering appropriately
+        for (Event event : EventLog.getInstance()) {
+            // Skip "Added" events that happened at the exact same time as loading
+            if (hasLoadedFromJson && event.getDescription().startsWith("Added") &&
+                    Math.abs(event.getDate().getTime() - loadTime.getTime()) < 1000) {
+                continue;
+            }
+
+            sortedEvents.add(event);
+        }
+
+        // Sort events based on date
+        sortedEvents.sort((e1, e2) -> e1.getDate().compareTo(e2.getDate()));
+
+        // Print out the sorted events
+        for (Event event : sortedEvents) {
+            System.out.println(event.toString() + "\n");
+        }
+    }
+});
+
     }
 
     // MODIFIES: this
