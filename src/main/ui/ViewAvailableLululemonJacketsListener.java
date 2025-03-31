@@ -45,9 +45,7 @@ public class ViewAvailableLululemonJacketsListener implements ActionListener {
         DefaultListModel<LululemonJacket> listModel = (DefaultListModel<LululemonJacket>) list.getModel();
         listModel.clear();
         for (LululemonJacket jacket : myLululemonJacketCloset.filterAvailableLululemonJackets(true)) {
-          //  if (jacket.getAvailabilityStatus()) {
-                listModel.addElement(jacket);
-          //  }
+            listModel.addElement(jacket);
         }
         list.setModel(listModel);
     }
