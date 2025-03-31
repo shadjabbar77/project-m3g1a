@@ -47,7 +47,7 @@ Jackets were loaded from Json file: mylululemonjacketcloset.json
 Sun Mar 30 22:44:34 PDT 2025
 Closet was filtered to view only Available Lululemon Jackets within 
 My Lululemon Jacket Closet!
-                                         
+
 Sun Mar 30 22:44:39 PDT 2025
 Added A Lululemon Jacket to My Lululemon Jacket Closet!
 
@@ -57,3 +57,5 @@ Added A Lululemon Jacket to My Lululemon Jacket Closet!
 Sun Mar 30 22:44:46 PDT 2025
 Closet was filtered to view only Available Lululemon Jackets within 
 My Lululemon Jacket Closet!                                         
+
+
